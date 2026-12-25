@@ -6,6 +6,6 @@ export default {
   ssr: false,
   prerender() {
     const { pages } = JSON.parse(readFileSync('generated/site.json', 'utf8')) as { pages: { url: string }[] };
-    return ['/', '/404', ...pages.map((p) => `/docs/${p.url}`)];
+    return ['/404', ...pages.map((p) => `/docs/${p.url}`)];
   },
 } satisfies Config;

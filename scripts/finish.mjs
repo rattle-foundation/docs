@@ -17,21 +17,23 @@ for (const p of pages) write(join(out, 'docs', `${p.url}.md`), p.body);
 
 const intro = `> Rattle is a Rust-like language whose contracts and proofs are written in AnTT, a proof assistant. These pages are for ${site.release}.`;
 const list = site.groups
-  .map((g) => `## ${g}\n\n${pages.filter((p) => p.group === g).map((p) => `- [${p.title}](${SITE_URL}/docs/${p.url}.md): ${p.about}`).join('\n')}`)
+  .map(({ name }) => `## ${name}\n\n${pages.filter((p) => p.group === name).map((p) => `- [${p.title}](${SITE_URL}/docs/${p.url}.md): ${p.about}`).join('\n')}`)
   .join('\n\n');
 write(join(out, 'llms.txt'), `# Rattle documentation\n\n${intro}\n\n${list}\n`);
 write(join(out, 'llms-full.txt'), `# Rattle documentation\n\n${intro}\n\n${pages.map((p) => `<!-- ${SITE_URL}/docs/${p.url} -->\n\n${p.body}`).join('\n')}`);
 
-const addresses = ['/', ...pages.map((p) => `/docs/${p.url}`)];
+const addresses = pages.map((p) => `/docs/${p.url}`);
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map((a) => `<url><loc>${SITE_URL}${a}</loc></url>`).join('\n')}\n</urlset>\n`);
 write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+// The docs begin at their first page. Not 301, which browsers keep: another page may come first one day.
 // An address that changes gets a line here.
-write(join(out, '_redirects'), '/docs / 301\n/docs/ / 301\n');
+write(join(out, '_redirects'), ['/', '/docs', '/docs/'].map((from) => `${from} ${addresses[0]} 302\n`).join(''));
 
 // Cloudflare reads 404.html for every address without a file.
 copyFileSync(join(out, '404/index.html'), join(out, '404.html'));
 rmSync(join(out, '404'), { recursive: true });
-rmSync(join(out, '__spa-fallback.html'));
+// The router's page for unknown addresses, which 404.html replaces. It is index.html, as `/` has no page.
+rmSync(join(out, 'index.html'));
 
 // The policy sits in each page, because the hashes of its inline scripts differ from page to page and
 // _headers allows 100 rules of 2,000 characters.

@@ -10,7 +10,7 @@ import { parse as parseToml } from 'smol-toml';
 import { visit } from 'unist-util-visit';
 import { buildIndex } from '../search/build.mjs';
 import { SITE_URL } from '../site.config.mjs';
-import { exampleFile, exampleOutput, expand, highlight, mdxParser, pick, plain, prepare } from './pages.mjs';
+import { expand, mdxParser, plain, prepare } from './pages.mjs';
 
 const toml = parseToml(readFileSync('docs.toml', 'utf8'));
 const { repo: REPO, tag: TAG } = toml;
@@ -188,24 +188,7 @@ write(
   JSON.stringify({ pages: toml.group.flatMap((g) => [`---${g.name}---`, ...g.pages.map((p) => p.url.replaceAll('/', '~'))]) }, null, 2),
 );
 
-// The start page shows one function, the numbers that break its first body, and the proof of its second.
-const lines = (name) => exampleFile(name).split('\n');
-const contract = (name) => lines(name).slice(0, lines(name).indexOf('}') + 1).join('\n');
-const answer = (name, show) => pick(exampleOutput(name), show);
-// The one line in which the two programs differ is marked in both.
-const other = lines('mid/overflow.rt').findIndex((l, i) => l !== lines('mid/fixed.rt')[i]);
-const marked = async (name) => {
-  let line = 0;
-  return (await highlight(contract(name), 'rattle')).replace(/class="line"/g, (m) => (line++ === other ? 'class="line changed"' : m));
-};
-const home = {
-  broken: await marked('mid/overflow.rt'),
-  brokenAnswer: await highlight(answer('mid/refused', '^error: `midpoint|values at|goal overflow'), 'console'),
-  fixed: await marked('mid/fixed.rt'),
-  fixedAnswer: await highlight(answer('mid/proved', '^ +Proved'), 'console'),
-};
-
-write('generated/site.json', JSON.stringify({ tag: TAG, release, repo: REPO, pages: manifest, groups: toml.group.map(({ name, folded = false, about = '' }) => ({ name, folded, about })), home }, null, 1));
+write('generated/site.json', JSON.stringify({ tag: TAG, release, repo: REPO, pages: manifest, groups: toml.group.map(({ name, folded = false, about = '' }) => ({ name, folded, about })) }, null, 1));
 
 if (errors.length) {
   console.error(errors.map((e) => `content: ${e}`).join('\n'));

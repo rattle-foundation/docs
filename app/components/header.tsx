@@ -2,6 +2,7 @@
 import { useNotebookLayout } from 'fumadocs-ui/layouts/notebook';
 import { Link, useLocation } from 'react-router';
 import { Star } from './star';
+import { START } from '@/lib/start';
 import site from '../../generated/site.json';
 import { MAIN_SITE } from '../../site.config.mjs';
 
@@ -40,7 +41,7 @@ export function HeaderBar({ children, menu }: { children?: React.ReactNode; menu
         <nav aria-label="Rattle" className="nav-wide">
           <a href={`${MAIN_SITE}/install/`}>Install</a>
           <a href={`${MAIN_SITE}/examples/`}>Examples</a>
-          <Link to="/" aria-current={pathname === '/' || pathname.startsWith('/docs') ? 'page' : undefined}>
+          <Link to={START} aria-current={pathname.startsWith('/docs') ? 'page' : undefined}>
             Docs
           </Link>
           <a href={`${MAIN_SITE}/check/`}>Try</a>

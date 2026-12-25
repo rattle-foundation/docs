@@ -1,6 +1,6 @@
 # The pages of these docs, in the order in which a reader meets them. A page with `file` is that Markdown file of the
 # repository at `tag`, fetched when the site is built. A page with `local` is a file of this repository.
-# `url` is the address under /docs/, `name` the entry in the menu, `about` one line for the start page and search engines.
+# `url` is the address under /docs/, `name` the entry in the menu, `about` one line for agents and search engines.
 # A group with `folded = true` is closed in the menu until one of its pages is open; `about` says what it holds.
 # A local page is MDX. Its programs and outputs are not written in it: they come from examples/ (see examples/README.md).
 # A new release needs one changed line: `tag`. The build stops if a listed file or a linked page is missing.
