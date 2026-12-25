@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rattle-docs",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // Pages are static files and free on every plan. The Worker runs for /mcp alone.
+  "assets": {
+    "directory": "build/client",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // /docs/guide is the address; /docs/guide/ redirects there.
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/mcp"]
+  }
+  // Once the zone rattlefoundation.org is in the Cloudflare account, remove the two slashes:
+  // ,"routes": [{ "pattern": "docs.rattlefoundation.org", "custom_domain": true }]
+}

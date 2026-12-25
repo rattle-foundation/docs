@@ -1,0 +1,10 @@
+node_modules/
+build/
+dist/
+.cache/
+.react-router/
+.wrangler/
+content/docs/
+generated/
+*.log
+public/search-index.json
