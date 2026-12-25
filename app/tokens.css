@@ -7,7 +7,7 @@
 
 :root {
   /* colours, light */
-  --bg: #f4f1e9;            /* page ground: brand cream */
+  --bg: #f4f1e9;            /* page ground: the kit's cream (warm ivory paper). Dark: the kit's ink. */
   --surface: #fbf9f4;       /* code boxes, cards, popovers */
   --surface-2: #ece6d8;     /* quiet fill: secondary button, chip, hover */
   --line: #dcd2bf;          /* hairlines and box borders */
@@ -20,9 +20,9 @@
   --proved-bg: #dbe8d6;
   --refused: #a8401f;       /* verdict "refused" and the counterexample */
   --refused-bg: #f3d9cd;
-  --coral: #d87758;         /* brand: the logo. Never a filled control. */
-  --light-coral: rgb(216 119 88 / 0.2);    /* background light: large, soft, slow (start page) */
-  --light-sand: rgb(222 190 140 / 0.3);
+  --coral: #d87758;         /* brand: the logo, and the one action of the start page (copy, first button). */
+  --on-coral: #201e1c;      /* ink on coral */
+  --bg-lift: #f7f5ef;       /* the one faint, very wide lift of tone on the start page; nothing else in the background */
 
   /* type */
   --font-title: Title, Georgia, serif;
@@ -54,10 +54,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
-    --bg: #191715;
-    --surface: #22201d;
-    --surface-2: #2d2a26;
-    --line: #35312d;
+    --bg: #201e1c;
+    --surface: #292623;
+    --surface-2: #322e2a;
+    --line: #3b3631;
     --line-strong: #7d7468;
     --fg: #f4f1e9;
     --fg-muted: #b9afa0;
@@ -67,18 +67,17 @@
     --proved-bg: #283c2c;
     --refused: #ec8f6c;
     --refused-bg: #4d2c20;
-    --light-coral: rgb(216 119 88 / 0.22);
-    --light-sand: rgb(232 220 199 / 0.11);
-        }
+    --bg-lift: #242220;
+  }
 }
 
 /* Sites with a theme switch set .dark on <html>. */
 :root.dark {
   color-scheme: dark;
-  --bg: #191715;
-  --surface: #22201d;
-  --surface-2: #2d2a26;
-  --line: #35312d;
+  --bg: #201e1c;
+  --surface: #292623;
+  --surface-2: #322e2a;
+  --line: #3b3631;
   --line-strong: #7d7468;
   --fg: #f4f1e9;
   --fg-muted: #b9afa0;
@@ -88,6 +87,5 @@
   --proved-bg: #283c2c;
   --refused: #ec8f6c;
   --refused-bg: #4d2c20;
-  --light-coral: rgb(216 119 88 / 0.22);
-  --light-sand: rgb(232 220 199 / 0.11);
+  --bg-lift: #242220;
 }

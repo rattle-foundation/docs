@@ -60,7 +60,29 @@ pre, code { font-variant-ligatures: none; }
 .nav-wide a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; border-radius: var(--radius-m); font-size: var(--nav-size); font-weight: 500; color: var(--fg-muted); transition: color var(--t-ui) ease; }
 .nav-wide a[aria-current] { color: var(--fg); }
 .nav-tools { display: flex; align-items: center; gap: 0.75rem; margin-inline-start: auto; }
-.github { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; flex: none; min-width: 2.75rem; height: 2.75rem; padding-inline: 0.75rem; margin-inline: -0.75rem; border-radius: var(--radius-m); font-size: var(--nav-size); font-weight: 500; color: var(--fg-muted); transition: color var(--t-ui) ease; }
+/* "Star us": the same button as on the website. */
+.github { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.5rem; height: 2.25rem; padding-inline: 0.75rem 0.6875rem; border-radius: 1.125rem; background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); color: var(--fg-muted); font-size: var(--nav-size); font-weight: 500; line-height: 1; text-decoration: none; transition: color var(--t-ui) ease, transform var(--t-press) var(--ease-out); }
+.github::after { content: ''; position: absolute; inset: -0.25rem; }
+.github:active { transform: scale(0.96); }
+.star { flex: none; overflow: visible; }
+.star-turn, .star-fill, .star-spark { transform-origin: 12px 12.35px; }
+.star-fill { fill: var(--coral); stroke: var(--coral); opacity: 0; }
+.star-spark { stroke: var(--coral); stroke-width: 1.4; opacity: 0; }
+.starry:focus-visible .star-fill { opacity: 1; }
+@media (hover: hover) { .starry:hover .star-fill { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .star-turn { transition: transform 250ms var(--ease-out); }
+  .star-fill { transform: scale(0.3); transition: transform 250ms var(--ease-out), opacity var(--t-press) ease; }
+  .starry:focus-visible .star-turn { transform: rotate(72deg); }
+  .starry:focus-visible .star-fill { transform: none; }
+  .starry:focus-visible .star-spark { animation: spark 320ms var(--ease-out) 60ms; }
+  @media (hover: hover) {
+    .starry:hover .star-turn { transform: rotate(72deg); }
+    .starry:hover .star-fill { transform: none; }
+    .starry:hover .star-spark { animation: spark 320ms var(--ease-out) 60ms; }
+  }
+}
+@keyframes spark { 30% { opacity: 1; } to { opacity: 0; transform: scale(1.18); } }
 .nav-tools:empty { display: none; }
 .nav-tools:empty + .github { margin-inline-start: auto; }
 .search-wide { width: 14rem; }
@@ -72,16 +94,26 @@ pre, code { font-variant-ligatures: none; }
   .nav-wide, .search-wide { display: none !important; }
   .search-small { display: inline-flex !important; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; }
   .nav-tools { gap: 0.25rem; }
-  .github { padding-inline: 0; margin-inline: -1.25rem 0; }
+}
+@media (width < 48rem) {
+  .menu-button { display: inline-flex !important; flex: none; margin-inline: -1rem -0.5rem; }
+  .github { margin-inline-start: -1rem; padding-inline: 0.625rem; }
   .github span { display: none; }
 }
-@media (width < 48rem) { .menu-button { display: inline-flex !important; flex: none; margin-inline: -1.25rem -0.5rem; } .github { margin-inline-end: 0; } }
+@media (width < 24rem) {
+  .site-header-row { padding-inline: 0.75rem; }
+  /* The menu has a theme switch too. */
+  .site-header-row [data-theme-toggle] { display: none; }
+  .github { gap: 0.25rem; margin-inline-start: -1.25rem; padding-inline: 0.5rem; }
+  .menu-button { margin-inline-start: -1.25rem; }
+}
 
 /* Headings are set in Fraunces, everything else in Instrument Sans. */
 #nd-page h1, #nd-page .prose h2, .home h2, .missing h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
 #nd-page .prose :is(h3, h4) { text-wrap: balance; }
 #nd-page .prose p, #nd-page .prose li { text-wrap: pretty; }
 #nd-page .prose :is(p, li) > code { overflow-wrap: anywhere; }
+#nd-page .prose code.short { white-space: nowrap; }
 #nd-page .prose :is(h2, h3, h4) code, #nd-toc code, #nd-tocnav code { border: 0; background: none; padding: 0; }
 :not(pre) > code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 

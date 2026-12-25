@@ -12,6 +12,8 @@ function a({ href, ...props }: ComponentProps<'a'>) {
 /** The name of a rule of the reference, as r[while.test], is a quiet link to the rule itself. */
 function code({ children, ...props }: ComponentProps<'code'>) {
   const rule = typeof children === 'string' ? /^r\[([\w.-]+)\]$/.exec(children)?.[1] : undefined;
+  // A short name such as #[total] is not broken across two lines.
+  if (typeof children === 'string' && !rule && children.length <= 20) return <code {...props} className="short">{children}</code>;
   if (!rule) return <code {...props}>{children}</code>;
   return (
     <a className="rule" id={`r-${rule}`} href={`#r-${rule}`} aria-label={`r[${rule}], link to this rule`}>
