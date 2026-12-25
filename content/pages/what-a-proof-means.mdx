@@ -9,14 +9,15 @@ When `cargo-rattle prove` says `Proved` for a program:
 - Every contract holds, for every input that it allows.
 - The program has no undefined behavior.
 
-The proof is about the compiler's middle form of your code, called MIR. That is one step before machine code.
+The proof is about the compiler's middle form of your code, called MIR. It lies between your source and the machine code.
 
 For Linux on x86-64 there is a second theorem, proved once about the compiler: an executable built with such a yes does only what the MIR allows, on a model of the processor and of Linux. Your `prove` run does not check this second theorem again.
 
 ## What a yes does not say
 
 - **That your contract is what you meant.** `ensures true` is proved by anything.
-- **That the program gets anywhere.** It may still stop because it runs out of stack or memory.
+- **That every function returns.** Only `#[total]` promises that. A function without it may panic or run forever and still be proved.
+- **That the machine has enough room.** The program may still stop because it runs out of stack or memory.
 - **Anything about time, memory use or side channels.**
 - **Anything on Windows.** Nothing models it yet.
 - **Anything about foreign code.** A function written in another language has its contract assumed.
