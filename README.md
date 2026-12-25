@@ -36,12 +36,7 @@ Change `tag` in `docs.toml`. The build stops if a listed file is gone or a link 
 
 ## Deploy
 
-Cloudflare's own Git build ([Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)) deploys each commit on `main`. No token or secret is stored on GitHub.
-
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
+After a merge into `main`, a maintainer runs `npm run build`, `npm test` and `npx wrangler deploy`, signed in to Cloudflare. No token or secret is stored on GitHub.
 
 The Worker's name in the dashboard is `rattle-docs`, as in `wrangler.jsonc`.
 
