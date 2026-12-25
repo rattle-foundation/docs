@@ -1,6 +1,6 @@
 # Rattle documentation
 
-The documentation site of Rattle, at https://docs.rattlefoundation.org. The language's own site is https://rattle-foundation.github.io.
+The documentation site of Rattle, at https://docs.rattlefoundation.org. The language's own site is https://rattlefoundation.org.
 
 It is built with [Fumadocs](https://fumadocs.dev) and React Router. Every page is a static file; one small Cloudflare Worker answers `/mcp`.
 
