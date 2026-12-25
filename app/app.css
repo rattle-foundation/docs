@@ -151,8 +151,7 @@ pre, code { font-variant-ligatures: none; }
 .pair code { display: flex; flex-direction: column; }
 /* Long lines of the output wrap instead of leaving the box. */
 .pair .line { min-height: 1lh; padding-inline: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-/* On a narrow screen the rest of a long line hangs below its start. */
-@media (width < 40rem) { .pair .line { padding-inline-start: 3rem; text-indent: -2rem; } .pair .line span { text-indent: 0; } }
+@media (width < 40rem) { .pair pre { font-size: 0.75rem; } }
 .pair .shiki span { color: var(--shiki-light); }
 .dark .pair .shiki span { color: var(--shiki-dark); }
 .pair .shiki span[style*='--shiki-light-font-weight'] { font-weight: var(--shiki-light-font-weight); }
