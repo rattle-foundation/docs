@@ -8,3 +8,4 @@ content/docs/
 generated/
 *.log
 public/search-index.json
+/tmp/
