@@ -1,0 +1,17 @@
+/// How far apart two numbers are.
+#[total]
+fn distance(a: u32, b: u32) -> u32
+    ensures { a ≤ b → result ≡ b - a }
+{
+    a - b
+}
+
+#[test]
+fn big_minus_small() {
+    assert_eq!(distance(9, 4), 5);
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", distance(9, 4));
+}

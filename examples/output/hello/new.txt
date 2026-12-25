@@ -1,0 +1,3 @@
+$ cargo-rattle new hello
+     Created binary (application) `hello` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)

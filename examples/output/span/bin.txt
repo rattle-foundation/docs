@@ -1,0 +1,3 @@
+$ target/prove/bin/span
+15
+true

@@ -1,0 +1,4 @@
+$ target/prove/bin/branches
+20
+50
+0

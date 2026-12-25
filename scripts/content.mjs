@@ -6,12 +6,11 @@ import { dirname, join, posix } from 'node:path';
 import GithubSlugger from 'github-slugger';
 import { remark } from 'remark';
 import remarkGfm from 'remark-gfm';
-import { createHighlighter } from 'shiki';
 import { parse as parseToml } from 'smol-toml';
 import { visit } from 'unist-util-visit';
 import { buildIndex } from '../search/build.mjs';
 import { SITE_URL } from '../site.config.mjs';
-import { languages, themes, transformers } from '../syntaxes/languages.mjs';
+import { exampleFile, exampleOutput, expand, highlight, mdxParser, pick, plain, prepare } from './pages.mjs';
 
 const toml = parseToml(readFileSync('docs.toml', 'utf8'));
 const { repo: REPO, tag: TAG } = toml;
@@ -48,8 +47,10 @@ for (const page of pages) {
     errors.push(`${path} is not at ${TAG}; correct docs.toml`);
     continue;
   }
-  const raw = (page.file ? git('show', `refs/tags/${TAG}:${path}`) : readFileSync(path, 'utf8')).replaceAll('\r\n', '\n');
-  const tree = parser.parse(raw);
+  page.mdx = path.endsWith('.mdx');
+  const source_ = (page.file ? git('show', `refs/tags/${TAG}:${path}`) : readFileSync(path, 'utf8')).replaceAll('\r\n', '\n');
+  const raw = page.local ? expand(source_, path) : source_;
+  const tree = (page.mdx ? mdxParser : parser).parse(raw);
   const title = tree.children[0];
   if (title?.type !== 'heading' || title.depth !== 1) {
     errors.push(`${path} does not begin with a "# " title`);
@@ -158,7 +159,8 @@ const write = (file, data) => {
 const manifest = [];
 const indexed = [];
 for (const page of pages.filter((p) => p.tree)) {
-  const { site, markdown } = render(page);
+  let { site, markdown } = render(page);
+  if (page.mdx) [site, markdown] = [await prepare(site, page.path), plain(markdown)];
   const meta = {
     title: page.title,
     nav: page.name,
@@ -170,7 +172,7 @@ for (const page of pages.filter((p) => p.tree)) {
     upstream: Boolean(page.file),
   };
   // "~" stands for "/" in a file name, so that the folder has no subfolders and the menu keeps the order of docs.toml.
-  write(join('content/docs', `${page.url.replaceAll('/', '~')}.md`), `---\n${Object.entries(meta).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${site}`);
+  write(join('content/docs', `${page.url.replaceAll('/', '~')}.${page.mdx ? 'mdx' : 'md'}`), `---\n${Object.entries(meta).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${site}`);
   const origin = page.file ? `Source: ${meta.sourceUrl} (Apache-2.0), ${release}.\n\n` : '';
   write(join('generated/md', `${page.url}.md`), `# ${page.title}\n\n${origin}${markdown.trimEnd()}\n`);
   const entry = { url: page.url, title: page.title, name: page.name, about: meta.description, group: page.group };
@@ -186,24 +188,24 @@ write(
   JSON.stringify({ pages: toml.group.flatMap((g) => [`---${g.name}---`, ...g.pages.map((p) => p.url.replaceAll('/', '~'))]) }, null, 2),
 );
 
-// The start page shows one function with its contract beside the compiler's answer, as the first page has them.
-const first = byUrl.get('first-proof');
-const blocks = [];
-if (first?.tree) visit(first.tree, 'code', (c) => void blocks.push(c));
-const code = blocks.find((b) => b.lang === 'rattle' && b.value.includes('fn double'));
-const answer = blocks.find((b) => b.value.startsWith('$ cargo rattle prove') && /^\s*Proved `/m.test(b.value));
-let example = null;
-if (code && answer) {
-  const highlighter = await createHighlighter({ themes: Object.values(themes), langs: [...languages, 'console'] });
-  const html = (value, lang) => highlighter.codeToHtml(value, { lang, themes, defaultColor: false, transformers: transformers.slice(1) });
-  const lines = code.value.split('\n');
-  const end = lines.findIndex((l) => l === '}');
-  const start = lines.findIndex((l) => l.startsWith('#[total]'));
-  const shown = answer.value.split('\n').filter((l) => /^\$ cargo|^\s*(Proving|Proved|Made)/.test(l));
-  example = { code: html(lines.slice(start, end + 1).join('\n'), 'rattle'), answer: html(shown.join('\n'), 'console') };
-} else console.warn('content: the example of the start page was not found in first-proof; the start page goes without it');
+// The start page shows one function, the numbers that break its first body, and the proof of its second.
+const lines = (name) => exampleFile(name).split('\n');
+const contract = (name) => lines(name).slice(0, lines(name).indexOf('}') + 1).join('\n');
+const answer = (name, show) => pick(exampleOutput(name), show);
+// The one line in which the two programs differ is marked in both.
+const other = lines('mid/overflow.rt').findIndex((l, i) => l !== lines('mid/fixed.rt')[i]);
+const marked = async (name) => {
+  let line = 0;
+  return (await highlight(contract(name), 'rattle')).replace(/class="line"/g, (m) => (line++ === other ? 'class="line changed"' : m));
+};
+const home = {
+  broken: await marked('mid/overflow.rt'),
+  brokenAnswer: await highlight(answer('mid/refused', '^error: `midpoint|values at|goal overflow'), 'console'),
+  fixed: await marked('mid/fixed.rt'),
+  fixedAnswer: await highlight(answer('mid/proved', '^ +Proved'), 'console'),
+};
 
-write('generated/site.json', JSON.stringify({ tag: TAG, release, repo: REPO, pages: manifest, groups: toml.group.map((g) => g.name), example }, null, 1));
+write('generated/site.json', JSON.stringify({ tag: TAG, release, repo: REPO, pages: manifest, groups: toml.group.map(({ name, folded = false, about = '' }) => ({ name, folded, about })), home }, null, 1));
 
 if (errors.length) {
   console.error(errors.map((e) => `content: ${e}`).join('\n'));

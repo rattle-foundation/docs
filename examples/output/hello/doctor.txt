@@ -1,0 +1,19 @@
+$ cargo-rattle doctor
+  Python             ok       3.12.3
+  Linux              ok       Ubuntu 24.04
+  Architecture       ok       x86_64
+  Compiler           ok       /home/you/.rattle/versions/v0.1.0-preview.3/rattle
+  Compiler runs      ok       exit 0
+  Standard library   ok       7 crates in /home/you/.rattle/versions/v0.1.0-preview.3/std
+  Proof kit          ok       10881 files, each read and hashed as listed, in /home/you/.rattle/versions/v0.1.0-preview.3/prove
+  Memory             ok       7.9GiB free of 8.0GiB
+  AVX2               ok       supported
+  C compiler         warning  not found (a program that calls C code needs one)
+                              fix: install gcc or clang
+  AnTT               ok       antt 0.1.0-preview.3+5e4eded2ac55 (build src-6e90a6c64179c16432b5e6134b29d51297b3a4ffc4e78af885a1c69c55efe35a.bid-0776636b603e5d1d4bf92d4bbf50c7f7ea28d254)
+  Toolchain          -        none active (use `cargo rattle toolchain`)
+  Home directory     ok       /home/you/.rattle
+  Trial build        ok       a new package built and ran
+  Trial proof        ok       a new package was proved in 9 s
+
+  1 warning, no errors.

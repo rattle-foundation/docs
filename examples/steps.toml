@@ -1,0 +1,272 @@
+# Every example of the pages: the files of a step, the command and the exit status that it has to end with.
+# run.py makes each project with `cargo-rattle new`, unless it says `new = false`.
+
+[[project]]
+name = "hello"
+[[project.step]]
+id = "version"
+run = 'cargo-rattle --version'
+[[project.step]]
+id = "main"
+run = 'cat src/main.rt'
+[[project.step]]
+id = "tactic"
+run = 'cat proofs/Lib.antt'
+[[project.step]]
+id = "run"
+run = 'cargo-rattle run'
+[[project.step]]
+id = "prove"
+run = 'cargo-rattle prove'
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/hello'
+[[project.step]]
+id = "doctor"
+run = 'cargo-rattle doctor'
+[[project.step]]
+id = "status"
+run = 'cargo-rattle status'
+[[project.step]]
+id = "contracts"
+run = 'cargo-rattle contracts'
+[[project.step]]
+id = "check"
+run = 'cargo-rattle check'
+[[project.step]]
+id = "watch"
+run = 'timeout 15 cargo-rattle watch'
+exit = 124
+show = 'cargo-rattle watch'
+
+[[project]]
+name = "mid"
+[[project.step]]
+id = "run-overflow"
+run = 'cargo-rattle run'
+files = { "src/main.rt" = "overflow.rt" }
+exit = 101
+[[project.step]]
+id = "refused"
+run = 'cargo-rattle prove'
+exit = 101
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "fixed.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/mid'
+[[project.step]]
+id = "weak"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "weak.rt" }
+[[project.step]]
+id = "weak-bin"
+run = 'target/prove/bin/mid'
+
+[[project]]
+name = "caller"
+[[project.step]]
+id = "refused"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "too-big.rt" }
+exit = 101
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "checked.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/caller'
+
+[[project]]
+name = "numbers"
+[[project.step]]
+id = "refused"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "no-requires.rt" }
+exit = 101
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "mean.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/numbers'
+[[project.step]]
+id = "option"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "option.rt" }
+[[project.step]]
+id = "option-bin"
+run = 'target/prove/bin/numbers'
+
+[[project]]
+name = "branches"
+[[project.step]]
+id = "wrong"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "wrong.rt" }
+exit = 101
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "larger.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/branches'
+[[project.step]]
+id = "match"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "match.rt" }
+[[project.step]]
+id = "match-bin"
+run = 'target/prove/bin/branches'
+
+[[project]]
+name = "spikes"
+[[project.step]]
+id = "no-invariant"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt", "specs/Lib.antt" = "Specs.antt" }
+exit = 101
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "proofs/Invariants.antt" = "Invariants.antt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/spikes'
+[[project.step]]
+id = "off-by-one"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "off-by-one.rt" }
+exit = 101
+[[project.step]]
+id = "off-by-one-run"
+run = 'cargo-rattle run'
+
+[[project]]
+name = "lookup"
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt", "proofs/Lib.antt" = "Lib.antt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/lookup'
+[[project.step]]
+id = "off-by-one"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "off-by-one.rt" }
+exit = 101
+
+[[project]]
+name = "span"
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/span'
+[[project.step]]
+id = "unchecked"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "unchecked.rt" }
+exit = 101
+
+[[project]]
+name = "cart"
+[[project.step]]
+id = "no-lemma"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt", "specs/Lib.antt" = "Specs.antt" }
+exit = 101
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "proofs/Lib.antt" = "Lib.antt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/cart'
+
+[[project.step]]
+id = "answered"
+run = 'cargo-rattle prove'
+files = { "proofs/Lib.antt" = "Answer.antt" }
+
+[[project]]
+name = "bump"
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/bump'
+[[project.step]]
+id = "exit"
+run = 'cargo-rattle prove; echo "exit status: $?"'
+
+[[project]]
+name = "panics"
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/panics'
+
+[[project]]
+name = "wrap"
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/wrap'
+
+[[project]]
+name = "fact"
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/fact'
+
+[[project]]
+name = "tests"
+[[project.step]]
+id = "refused"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt" }
+exit = 101
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "fixed.rt" }
+[[project.step]]
+id = "bin"
+run = 'target/prove/bin/tests'
+
+[[project]]
+name = "rust-project"
+new = false
+[[project.step]]
+id = "try"
+run = 'cargo-rattle try'
+files = { "Cargo.toml" = "Cargo.toml", "src/lib.rs" = "lib.rs" }
+
+
+[[project]]
+name = "testfail"
+[[project.step]]
+id = "proved"
+run = 'cargo-rattle prove'
+files = { "src/main.rt" = "main.rt" }

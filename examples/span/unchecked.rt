@@ -1,0 +1,40 @@
+use std::marker::Model;
+
+/// The bytes from `start` up to, but not including, `end`.
+#[derive(Drop)]
+pub struct Span {
+    start: u32,
+    end: u32,
+    ghost ordered: { start ≤ end },
+}
+
+impl Model for Span {
+    ghost Value = { ℕ × ℕ };
+    ghost Span = { λ start end. (start, end) };
+}
+
+impl Span {
+    #[total]
+    pub fn new(start: u32, end: u32) -> Option<Span>
+        ensures made { start ≤ end → result ≡ Some (start , end) }
+        ensures refused { end < start → result ≡ None }
+    {
+        Some(Span { start, end })
+    }
+
+    /// The number of bytes. It cannot underflow, because `start ≤ end` always holds.
+    #[total]
+    pub fn len(&self) -> u32
+        ensures { result ≡ self.now.1 - self.now.0 }
+    {
+        self.end - self.start
+    }
+}
+
+#[unconfined]
+fn main() {
+    if let Some(span) = Span::new(10, 25) {
+        println!("{}", span.len());
+    }
+    println!("{}", Span::new(25, 10).is_none());
+}

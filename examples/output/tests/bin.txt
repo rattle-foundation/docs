@@ -1,0 +1,3 @@
+$ target/prove/bin/tests
+5
+5

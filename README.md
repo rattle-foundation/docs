@@ -23,7 +23,9 @@ The build fetches the Markdown files of the main repository at the tag into `.ca
 | Path | What it is |
 | --- | --- |
 | `docs.toml` | Which pages, in which order, and the release tag |
-| `content/pages/` | Pages written here |
+| `content/pages/` | Pages written here, as MDX |
+| `examples/` | The programs and recorded outputs that the pages show (`examples/README.md`) |
+| `app/components/learn.tsx` | The drawings that pages use; `scripts/pages.mjs` gives each a plain Markdown form |
 | `scripts/content.mjs` | Fetches the files, turns links between them into links between pages, builds the search index |
 | `scripts/finish.mjs` | Markdown files, `llms.txt`, sitemap, headers and the content security policy |
 | `search/` | The search that the pages and the MCP server share |
@@ -32,7 +34,7 @@ The build fetches the Markdown files of the main repository at the tag into `.ca
 
 ## A new release
 
-Change `tag` in `docs.toml`. The build stops if a listed file is gone or a link no longer leads anywhere.
+Change `tag` in `docs.toml`, then run the examples with the new package (`examples/README.md`). The build stops if a listed file is gone or a link no longer leads anywhere.
 
 ## Deploy
 

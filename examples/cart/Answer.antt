@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.cart.specs use total
+from Prim.Native.Nat use ℕ, ◌+◌
+from RattleGenerated.Prelude use List, [], ◌∷◌, ◌++◌, ◌≡◌
+from Rattle.cart.crate.needs use add_item-returns-goal
+
+-- Adding a price at the end adds it to the sum.
+pub total-push : (xs : List ℕ) (p : ℕ) → total (xs ++ [ p ]) ≡ total xs + p
+total-push [] p = grind
+total-push (x ∷ rest) p = grind (total-push rest p)
+
+pub ruleset default_tactic = (auto)
+
+pub add_item-returns {𝓁} : add_item-returns-goal {𝓁}
+add_item-returns known = grind (known.push.ensures.value, total-push known.args.cart.old known.args.price)

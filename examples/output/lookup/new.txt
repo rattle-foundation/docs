@@ -1,0 +1,3 @@
+$ cargo-rattle new lookup
+     Created binary (application) `lookup` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)

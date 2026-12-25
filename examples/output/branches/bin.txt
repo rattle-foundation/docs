@@ -1,0 +1,3 @@
+$ target/prove/bin/branches
+9
+9

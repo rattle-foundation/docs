@@ -1,0 +1,38 @@
+# if and match
+
+The checker follows every path through your code. On each path it knows which way the condition went.
+
+## One promise for each case
+
+`→` reads as "if ... then".
+
+```rattle file=branches/larger.rt title="src/main.rt" lines="1-8"
+```
+
+```console output=branches/proved show="Proved"
+```
+
+In the `if` arm the checker knows `b < a`, so `result` is `a` and `left` holds. In the `else` arm it knows `a ≤ b`.
+
+Swap the two arms and both promises break, each with its own numbers:
+
+```console output=branches/wrong show="^error: `|values at"
+```
+
+## match
+
+A `match` works the same way. Each arm knows its pattern.
+
+```rattle file=branches/match.rt title="src/main.rt" lines="1-13"
+```
+
+```console output=branches/match show="Proved"
+```
+
+`code ≡ None → result ≡ 0` speaks about one arm. `result ≤ 50` speaks about all of them, and the checker shows it for each.
+
+<Try>
+Remove the inner `if` and return `percent` as it is. Which promise breaks, and with which number?
+</Try>
+
+Next: [loops](/docs/learn/loops).

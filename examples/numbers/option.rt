@@ -1,0 +1,14 @@
+/// `a + b`, or `None` when the sum does not fit in a `u32`.
+#[total]
+fn add(a: u32, b: u32) -> Option<u32>
+    ensures fits { a + b < 2 ^ 32 → result ≡ Some (a + b) }
+    ensures too_big { 2 ^ 32 ≤ a + b → result ≡ None }
+{
+    if a <= u32::MAX - b { Some(a + b) } else { None }
+}
+
+#[unconfined]
+fn main() {
+    println!("{:?}", add(2, 3));
+    println!("{:?}", add(4_000_000_000, 4_000_000_000));
+}

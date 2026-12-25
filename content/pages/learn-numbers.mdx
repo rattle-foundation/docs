@@ -1,0 +1,41 @@
+# Numbers and overflow
+
+In a proof, a `u32` is a plain whole number from 0 to 4294967295. Every `+`, `-`, `*`, `/` and every index creates a goal: show that this can't go wrong.
+
+## Division by zero
+
+```rattle file=numbers/no-requires.rt title="src/main.rt" lines="1-7"
+```
+
+```console output=numbers/refused show="^error: `|values at"
+```
+
+With `count = 0` there is no mean. Say so in the contract:
+
+```rattle file=numbers/mean.rt title="src/main.rt" lines="1-8"
+```
+
+```console output=numbers/proved show="Proved"
+```
+
+## Sums that may not fit
+
+Sometimes you can't demand that the sum fits. Then return `None`, and promise when:
+
+```rattle file=numbers/option.rt title="src/main.rt" lines="1-8"
+```
+
+```console output=numbers/option show="Proved"
+```
+
+The `if` asks `a <= u32::MAX - b`, which can't overflow itself. In the contract, `a + b` is safe to write: there the numbers have no upper limit.
+
+<Note>
+If you want a sum to wrap around, say `wrapping_add`. See [allow wrapping](/docs/how/contracts#allow-wrapping).
+</Note>
+
+<Try>
+Write `percent(part, whole)` as `part * 100 / whole`. Which two goals does the checker name, and which `requires` answers them?
+</Try>
+
+Next: [if and match](/docs/learn/if-and-match).

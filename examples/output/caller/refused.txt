@@ -1,0 +1,26 @@
+$ cargo-rattle prove
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+     Proving caller v0.1.0 (.)
+error: `main` has goals that its tactic doesn't prove
+  --> src/main.rt:10:1
+   |
+10 | fn main() {
+   | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      enter_main : { result : ⊤; }
+    goal println!double-requires, line 11 : ⟦x < 128⟧ where x = 200
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.caller.crate.needs use main-println!double-requires-goal
+      pub main-println!double-requires {𝓁} : main-println!double-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-println!double-requires known = grind_qf
+
+found 1 error
+error: the theorem of `caller` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo rattle prove` again

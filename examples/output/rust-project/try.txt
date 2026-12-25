@@ -1,0 +1,22 @@
+$ cargo-rattle try
+cargo rattle try: shop 0.1.0
+
+Looked at   1 file, 2 functions, written out in the source.
+            shop: library `shop`; no features; edition 2021
+
+Builds      2 of 2 functions: the compiler made code for them in a copy that lost 0 items (below).
+            Nothing was run or proved, and "builds" does not say that the function does what it
+            does in rustc.
+
+Build as they are: 1 of 1 files (src/lib.rs).
+
+Worth proving first: `pub fn cheapest(prices: &[u32]) -> Option<u32>` (src/lib.rs:9). It takes
+only numbers and slices, so a contract on it needs no setup.
+  cargo rattle new --lib first-proof     # then copy the function into first-proof/src/lib.rt, with
+  #![dialect(Rust)] on its first line, write `requires` and `ensures` above its body, and run
+  cargo rattle prove                    # the guide's "Coming from Rust" part shows an example
+
+How to read this: the compiler stops at the errors that it finds in one pass, and an error can
+hide the ones behind it. So each item that it refused was set aside in the copy, and the compiler
+was asked again (5 runs). The counts are what that gave, not a promise that the rest is right.
+Your project was not changed. The copy is in target/rattle-try

@@ -1,6 +1,6 @@
 import { useFumadocsLoader } from 'fumadocs-core/source/client';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsPage, DocsTitle, MarkdownCopyButton } from 'fumadocs-ui/layouts/docs/page';
+import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
+import { DocsBody, DocsPage, DocsTitle, MarkdownCopyButton } from 'fumadocs-ui/layouts/notebook/page';
 import { use } from 'react';
 import { mdxComponents } from '@/components/mdx';
 import { layoutOptions } from '@/lib/layout';
@@ -41,19 +41,23 @@ function Article({ data }: { data: Omit<Route.ComponentProps['loaderData'], 'pag
   const { toc } = use(page.load());
   const Mdx = page.body;
   return (
-    <DocsPage toc={toc} tableOfContent={{ style: 'clerk' }}>
+    <DocsPage toc={toc} tableOfContent={{ style: 'clerk' }} breadcrumb={{ enabled: false }} className={data.upstream ? 'reference' : 'learn'}>
       <p className="crumb">{data.group}</p>
       <DocsTitle>{data.title}</DocsTitle>
+      {data.upstream && (
+        <p className="release">
+          Reference text from the Rattle repository, {data.release}. It is written for people who already know the basics.
+        </p>
+      )}
+      <DocsBody>
+        <Mdx components={mdxComponents} />
+      </DocsBody>
       <div className="page-tools">
         <MarkdownCopyButton markdownUrl={data.markdownUrl}>Copy as Markdown</MarkdownCopyButton>
         <a href={data.markdownUrl}>View as Markdown</a>
         {data.sourceUrl && <a href={data.sourceUrl}>Source file</a>}
         <a href={data.editUrl}>Edit this page</a>
       </div>
-      {data.upstream && <p className="release">For {data.release}. An edit on GitHub shows here with a later release.</p>}
-      <DocsBody>
-        <Mdx components={mdxComponents} />
-      </DocsBody>
     </DocsPage>
   );
 }

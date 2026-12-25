@@ -1,0 +1,51 @@
+# Contracts
+
+A contract is a promise between a function and the code that calls it.
+
+<Contract fn="double" requires={["x < 128"]} ensures={["result ≡ x + x"]} />
+
+```rattle file=caller/checked.rt title="src/main.rt" lines="1-7"
+```
+
+- The caller has to prove `requires` at every call. Nothing checks it at run time.
+- The function has to prove `ensures` once, for every input that `requires` allows.
+
+Because of this, each function is checked on its own. A caller sees your contract, never your body.
+
+## The caller keeps the promise
+
+Call `double(200)` and the refusal is in the caller:
+
+```console output=caller/refused show="^error: `|goal println"
+```
+
+Ask first, and it is proved:
+
+```rattle file=caller/checked.rt title="src/main.rt" lines="9-12"
+```
+
+```console output=caller/proved show="Proved"
+```
+
+`double_or_zero` needs no `requires`: its `if` gives the checker the fact `x < 128` right where `double` is called.
+
+## Writing the statements
+
+The text between the braces is AnTT, not Rust.
+
+| You mean | You write |
+| --- | --- |
+| equals | `≡` |
+| less than or equal | `≤` |
+| and | `×` |
+| or | `⊎` |
+| implies, "if ... then" | `→` |
+| not | `¬` |
+
+The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=RattleFoundation.rattle) colors these, and you can copy them from this table.
+
+<Try>
+Give `double_or_zero` a promise for both cases: `ensures small { x < 128 → result ≡ x + x }` and `ensures big { 128 ≤ x → result ≡ 0 }`. Then make one of them wrong on purpose and read what you get.
+</Try>
+
+Next: [numbers and overflow](/docs/learn/numbers).

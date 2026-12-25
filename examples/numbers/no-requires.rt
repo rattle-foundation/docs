@@ -1,0 +1,12 @@
+/// The mean of `count` readings that add up to `total`.
+#[total]
+fn mean(total: u32, count: u32) -> u32
+    ensures { result ≤ total }
+{
+    total / count
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", mean(90, 4));
+}

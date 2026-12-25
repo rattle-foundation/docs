@@ -1,0 +1,3 @@
+$ cargo-rattle new numbers
+     Created binary (application) `numbers` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)

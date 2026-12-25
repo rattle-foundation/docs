@@ -1,6 +1,8 @@
 # The pages of these docs, in the order in which a reader meets them. A page with `file` is that Markdown file of the
 # repository at `tag`, fetched when the site is built. A page with `local` is a file of this repository.
 # `url` is the address under /docs/, `name` the entry in the menu, `about` one line for the start page and search engines.
+# A group with `folded = true` is closed in the menu until one of its pages is open; `about` says what it holds.
+# A local page is MDX. Its programs and outputs are not written in it: they come from examples/ (see examples/README.md).
 # A new release needs one changed line: `tag`. The build stops if a listed file or a linked page is missing.
 
 repo = "https://github.com/rattle-foundation/rattle"
@@ -9,14 +11,46 @@ tag = "v0.1.0-preview.3"
 [[group]]
 name = "Start"
 pages = [
-  { url = "first-proof", file = "rattle/docs/FIRST-PROOF.md", name = "Your first proof", about = "From the download to a function that the compiler has proved." },
-  { url = "guide", file = "rattle/docs/GUIDE.md", name = "Guide for Rust programmers", about = "What is like Rust, what differs, and how contracts and proofs work." },
-  { url = "windows", file = "rattle/docs/windows.md", name = "Rattle on Windows", about = "Get the compiler onto Windows, and what does not work there yet." },
+  { url = "what-is-rattle", local = "content/pages/what-is-rattle.mdx", name = "What is Rattle?", about = "A Rust-like language that checks what your functions promise. One screen, one example." },
+  { url = "install", local = "content/pages/install.mdx", name = "Install", about = "Get Rattle on Linux or Windows, and check that it works." },
+  { url = "first-proof", local = "content/pages/first-proof.mdx", name = "Your first proof", about = "From a new package to a proved function, in about ten minutes." },
+  { url = "when-a-proof-fails", local = "content/pages/when-a-proof-fails.mdx", name = "When a proof fails", about = "How to read the message, and the numbers that break your code." },
 ]
 
 [[group]]
-name = "The language"
+name = "Learn"
 pages = [
+  { url = "learn/contracts", local = "content/pages/learn-contracts.mdx", name = "Contracts", about = "`requires` is what a caller promises, `ensures` what the function promises back." },
+  { url = "learn/numbers", local = "content/pages/learn-numbers.mdx", name = "Numbers and overflow", about = "Sums that do not fit and divisions by zero, found before the program runs." },
+  { url = "learn/if-and-match", local = "content/pages/learn-if-and-match.mdx", name = "if and match", about = "One promise for each case, checked on each path." },
+  { url = "learn/loops", local = "content/pages/learn-loops.mdx", name = "Loops", about = "The invariant: the one sentence that stays true at every turn." },
+  { url = "learn/lists", local = "content/pages/learn-lists.mdx", name = "Lists", about = "Every index is in range, or the proof says which one is not." },
+  { url = "learn/structs", local = "content/pages/learn-structs.mdx", name = "Structs", about = "A rule that a value keeps for as long as it lives." },
+  { url = "learn/lemmas", local = "content/pages/learn-lemmas.mdx", name = "Lemmas", about = "Prove a small fact yourself when the checker does not see it." },
+  { url = "learn/testing-and-proving", local = "content/pages/learn-testing-and-proving.mdx", name = "Testing and proving", about = "What a test tells you, what a proof tells you, and why you want both." },
+  { url = "learn/your-project", local = "content/pages/learn-your-project.mdx", name = "In your project", about = "`cargo-rattle new`, `prove`, `watch`, `doctor` and `try`." },
+]
+
+[[group]]
+name = "How do I"
+pages = [
+  { url = "how/contracts", local = "content/pages/how-contracts.mdx", name = "Say it in a contract", about = "Never panic, change a `&mut`, allow wrapping, demand something of a caller." },
+  { url = "how/proofs", local = "content/pages/how-proofs.mdx", name = "Get a proof through", about = "Give a fact inside a body, answer a goal, check in a script." },
+  { url = "how/projects", local = "content/pages/how-projects.mdx", name = "Work with a project", about = "Print, list every contract, try your own Rust code." },
+]
+
+[[group]]
+name = "What a proof means"
+pages = [
+  { url = "what-a-proof-means", local = "content/pages/what-a-proof-means.mdx", name = "What a proof means", about = "What `Proved` says, what it does not say, and what you still trust." },
+]
+
+[[group]]
+name = "Language reference"
+folded = true
+about = "Every construct of the language, with its rules."
+pages = [
+  { url = "guide", file = "rattle/docs/GUIDE.md", name = "Guide for Rust programmers", about = "What is like Rust, what differs, and how contracts and proofs work." },
   { url = "language", file = "rattle/docs/language/README.md", name = "About the reference", about = "How the pages on each construct are written and what their labels mean." },
   { url = "language/functions", file = "rattle/docs/language/functions.md", name = "Functions and contracts", about = "Calls, `requires` and `ensures`, and what a caller has to show." },
   { url = "language/integers", file = "rattle/docs/language/integers.md", name = "Integers and overflow", about = "The integer types and what happens when a result does not fit." },
@@ -36,23 +70,31 @@ pages = [
 ]
 
 [[group]]
-name = "Proving"
+name = "Proving reference"
+folded = true
+about = "Contracts, proofs and proofs by hand, in full detail."
 pages = [
+  { url = "reference/first-proof", file = "rattle/docs/FIRST-PROOF.md", name = "First proof, long version", about = "From the download to a proved loop, as the repository tells it." },
   { url = "reference", file = "rattle/docs/REFERENCE.md", name = "Rattle reference", about = "Crates, build rules, contracts, proofs, and what is missing." },
   { url = "by-hand", file = "rattle/docs/BY_HAND.md", name = "A proof by hand", about = "Prove code that follows a raw pointer, step by step in separation logic." },
 ]
 
 [[group]]
 name = "Tools and libraries"
+folded = true
+about = "Packages, libraries, a web app and Windows."
 pages = [
   { url = "packages", file = "stack/cargo-rattle/GUIDE.md", name = "Packages with cargo rattle", about = "From an empty folder to a package that you can pack, use and publish." },
   { url = "libraries", file = "stack/README.md", name = "The libraries", about = "The libraries for building apps in Rattle, and how far each is proved." },
   { url = "web-app", file = "stack/GUIDE.md", name = "Build a web app", about = "A page, a JSON API, a form, a login and PostgreSQL, step by step." },
+  { url = "windows", file = "rattle/docs/windows.md", name = "Rattle on Windows", about = "Get the compiler onto Windows, and what does not work there yet." },
   { url = "package-layout", file = "rattle/docs/package-layout.md", name = "Layout of the downloads", about = "What is in a release, for tools that install it." },
 ]
 
 [[group]]
 name = "AnTT, the proof language"
+folded = true
+about = "The language that contracts and proofs are written in."
 pages = [
   { url = "antt", file = "antt/docs/overview.md", name = "Overview of AnTT", about = "The type theory, the libraries and the parts of the checker." },
   { url = "antt/first-proof", file = "antt/docs/first-proof.md", name = "Your first proof in AnTT", about = "Write a definition, prove two facts about it and check them." },
@@ -64,7 +106,9 @@ pages = [
 ]
 
 [[group]]
-name = "What a proof means"
+name = "Trust and platforms"
+folded = true
+about = "The formal claim, the threat model and the platforms."
 pages = [
   { url = "what-is-proved", file = "rattle/docs/WHAT-IS-PROVED.md", name = "What “proved” means", about = "What you get when the compiler prints Proved, and what you trust." },
   { url = "threat-model", file = "rattle/docs/THREAT_MODEL.md", name = "Threat model", about = "What a verified build guarantees, against whom, and what is trusted." },
@@ -74,6 +118,8 @@ pages = [
 
 [[group]]
 name = "These docs"
+folded = true
+about = "Read these pages from your agent, or add one."
 pages = [
   { url = "agents", local = "content/pages/agents.md", name = "Use these docs from your agent", about = "Connect Claude Code, Cursor or VS Code to these pages over MCP, or read them as Markdown." },
   { url = "writing", local = "content/pages/writing.md", name = "Add a page", about = "Where new pages go, what they look like and how to check them." },

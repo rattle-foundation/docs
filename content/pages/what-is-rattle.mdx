@@ -1,0 +1,31 @@
+# What is Rattle?
+
+Rattle is a language that looks like Rust. Above a function you write what the function promises, and a checker proves it for every input.
+
+```rattle file=mid/fixed.rt lines="1-9"
+```
+
+<Contract fn="midpoint" requires={["a ≤ b"]} ensures={["a ≤ result", "result ≤ b"]} />
+
+Run `cargo-rattle prove` and you get a yes or a no. A yes holds for every pair of numbers that `requires` allows. A no names the line, and often the numbers that break it.
+
+```console output=mid/proved show="^ +Proved"
+```
+
+## How is this different from tests?
+
+A test runs your function on the inputs you thought of. A proof reasons about all of them at once.
+
+<InputSquare />
+
+## What you need to know
+
+- A little Rust, or a language like TypeScript and some patience with `u32`.
+- No mathematics and no proof experience to start.
+- A Linux machine on x86-64 to prove. Windows can compile and run.
+
+<Note>
+Rattle is an early research preview that nobody has audited. Anthropic created Rattle. This is an independent project by volunteers, and Anthropic neither runs nor endorses it.
+</Note>
+
+Next: [install it](/docs/install).

@@ -1,0 +1,5 @@
+$ target/prove/bin/mid
+10
+0
+7
+4000000000

@@ -1,0 +1,18 @@
+#[total]
+fn double(x: u8) -> u8
+    requires { x < 128 }
+    ensures { result ≡ x + x }
+{
+    x + x
+}
+
+#[total]
+fn double_or_zero(x: u8) -> u8 {
+    if x < 128 { double(x) } else { 0 }
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", double_or_zero(21));
+    println!("{}", double_or_zero(200));
+}

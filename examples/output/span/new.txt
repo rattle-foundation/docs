@@ -1,0 +1,3 @@
+$ cargo-rattle new span
+     Created binary (application) `span` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)

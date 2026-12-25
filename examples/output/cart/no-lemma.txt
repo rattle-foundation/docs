@@ -1,0 +1,27 @@
+$ cargo-rattle prove
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+     Proving cart v0.1.0 (.)
+error: `add_item` has goals that its tactic doesn't prove
+ --> src/main.rt:3:1
+  |
+3 | fn add_item(cart: &mut Vec<u32>, price: u32)
+  | ^
+      this-call : ThisCall
+      args : { cart : MutValue (vec-Vec-Value ℕ alloc-Global-Value); price : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { cart-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 32)) (λ item. NoFact) args.cart.old; price : args.price < (2 ^ 32); }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = args.cart, value = args.price; }; }
+    goal returns, line 6 : ⟦specs.total cart.new ≡ specs.total cart.old + price⟧ where cart = args.cart, price = args.price
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.cart.crate.needs use add_item-returns-goal
+      pub add_item-returns {𝓁} : add_item-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      add_item-returns known = grind_qf
+
+found 1 error
+error: the theorem of `cart` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo rattle prove` again

@@ -1,0 +1,14 @@
+/// The next ticket number. After the largest one it starts again at 0.
+#[total]
+fn next_ticket(n: u8) -> u8
+    ensures wraps { n ≡ 255 → result ≡ 0 }
+    ensures counts { n < 255 → result ≡ n + 1 }
+{
+    n.wrapping_add(1)
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", next_ticket(7));
+    println!("{}", next_ticket(255));
+}

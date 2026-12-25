@@ -1,0 +1,2 @@
+$ target/prove/bin/hello
+Hello, Rattle! Twice 21 is 42.

@@ -1,0 +1,10 @@
+$ cargo-rattle status
+hello v0.1.0
+
+hello (program, 1 file): proved
+  covered by the verdict of `hello`
+  proved       hello::double  src/main.rt:4  (contract: ensures, requires, total)
+  no-contract  hello::main  src/main.rt:13  (unconfined)
+
+1 proved, 0 proved up to assumptions, 0 unproved, 1 with no contract, 0 foreign
+every proof rests on the compiler, the proof checker and the standard library's contracts (rattle/docs/THREAT_MODEL.md)

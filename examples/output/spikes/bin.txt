@@ -1,0 +1,2 @@
+$ target/prove/bin/spikes
+3 readings are above 5.

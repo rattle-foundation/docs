@@ -1,0 +1,15 @@
+/// Puts a price into the cart.
+#[total]
+fn add_item(cart: &mut Vec<u32>, price: u32)
+    ensures { specs.total cart.new ≡ specs.total cart.old + price }
+{
+    cart.push(price);
+}
+
+#[unconfined]
+fn main() {
+    let mut cart = Vec::new();
+    add_item(&mut cart, 300);
+    add_item(&mut cart, 45);
+    println!("{:?}", cart);
+}

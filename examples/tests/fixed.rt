@@ -1,0 +1,14 @@
+/// How far apart two numbers are.
+#[total]
+fn distance(a: u32, b: u32) -> u32
+    ensures { a ≤ b → result ≡ b - a }
+    ensures { b ≤ a → result ≡ a - b }
+{
+    if a <= b { b - a } else { a - b }
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", distance(9, 4));
+    println!("{}", distance(4, 9));
+}

@@ -1,0 +1,3 @@
+$ target/prove/bin/wrap
+8
+0

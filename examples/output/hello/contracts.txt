@@ -1,0 +1,25 @@
+$ cargo-rattle contracts
+    Checking hello v0.1.0 (/home/you/hello)
+hello (program)
+
+  hello::double  src/main.rt:3
+      #[total]
+      fn double(x: u8) -> u8
+          requires { x < 128 }
+          ensures { result ≡ x + x }
+
+  hello::main  src/main.rt:12
+      #[unconfined]
+      fn main()
+
+  hello::__default_allocator::unnamed-definition-3  src/main.rt:12  (from a macro)
+      fn global_allocator_allocate_zeroed(__size: usize, __align: usize, ) -> crate::alloc::program::Result<*mut u8, crate::alloc::AllocError>
+
+  hello::__default_allocator::unnamed-definition-2  src/main.rt:12  (from a macro)
+      fn global_allocator_allocate(__size: usize, __align: usize, ) -> crate::alloc::program::Result<*mut u8, crate::alloc::AllocError>
+
+  hello::__default_allocator::unnamed-definition-5  src/main.rt:12  (from a macro)
+      unsafe fn global_allocator_reallocate(__p: *mut u8, __size: usize, __new_size: usize, __align: usize, ) -> crate::alloc::program::Result<*mut u8, crate::alloc::AllocError>
+
+  hello::__default_allocator::unnamed-definition-4  src/main.rt:12  (from a macro)
+      unsafe fn global_allocator_deallocate(__p: *mut u8, __size: usize, __align: usize)

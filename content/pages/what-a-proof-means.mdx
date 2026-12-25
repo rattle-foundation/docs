@@ -1,0 +1,38 @@
+# What a proof means
+
+`Proved` is a strong statement, and it has limits. Read them before you rely on one.
+
+## What a yes says
+
+When `cargo-rattle prove` says `Proved` for a program:
+
+- Every contract holds, for every input that it allows.
+- The program has no undefined behavior.
+
+The proof is about the compiler's middle form of your code, called MIR. That is one step before machine code.
+
+For Linux on x86-64 there is a second theorem, proved once about the compiler: an executable built with such a yes does only what the MIR allows, on a model of the processor and of Linux. Your `prove` run does not check this second theorem again.
+
+## What a yes does not say
+
+- **That your contract is what you meant.** `ensures true` is proved by anything.
+- **That the program gets anywhere.** It may still stop because it runs out of stack or memory.
+- **Anything about time, memory use or side channels.**
+- **Anything on Windows.** Nothing models it yet.
+- **Anything about foreign code.** A function written in another language has its contract assumed.
+
+## What you trust
+
+| You trust | Because |
+| --- | --- |
+| The proof checker, AnTT | Its own code is not verified. |
+| The front end | It turns your source into MIR. A bug there means a proof of another program. Some bugs are known. |
+| The `rattle` program you run | Its source has the theorem. The binary itself is built without a verdict. |
+| The definitions and the models | They say what the code, the processor and Linux do. They are read and tested, not proved. |
+| The proofs that come with the download | `prove` checks that the files are whole. `prove --recheck` checks them again from their texts. |
+
+<Note>
+Rattle is an early research preview. Nobody has audited it. Do not rely on it for something where a mistake costs a lot.
+</Note>
+
+The full texts: [what "proved" means](/docs/what-is-proved), the [threat model](/docs/threat-model) and [platforms and proof levels](/docs/platforms).

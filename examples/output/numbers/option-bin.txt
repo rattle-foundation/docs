@@ -1,0 +1,3 @@
+$ target/prove/bin/numbers
+Some(5)
+None

@@ -1,0 +1,3 @@
+$ target/prove/bin/panics
+Some(5)
+None

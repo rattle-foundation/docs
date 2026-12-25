@@ -24,6 +24,12 @@ await withServer(async (base) => {
   const markdown = await get('/docs/language/loops.md');
   assert.match(markdown.headers.get('content-type'), /^text\/markdown/);
   assert.match(await markdown.text(), /^# /);
+  // A page with drawings has a plain form for programs: no tags, and the code and outputs in it.
+  const plain = await (await get('/docs/first-proof.md')).text();
+  assert.doesNotMatch(plain, /<(Contract|Counterexample|Try|Note|Invariant|Systems?|Path|Compare|Side|InputSquare)\b/);
+  assert.match(plain, /fn midpoint/);
+  assert.match(plain, /Proved `mid`/);
+  assert.match(await (await get('/llms-full.txt')).text(), /# When a proof fails/);
   for (const path of ['/llms.txt', '/llms-full.txt', '/sitemap.xml', '/search-index.json', '/social.png', '/favicon.svg'])
     assert.equal((await get(path)).status, 200, path);
   console.log('site: headers, redirects, 404 and files: ok');

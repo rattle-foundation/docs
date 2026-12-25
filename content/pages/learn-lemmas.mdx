@@ -1,0 +1,43 @@
+# Lemmas
+
+A lemma is a small fact that you prove once, so that the checker can use it. You need one when a goal is true but the checker can't see it, usually because it has to be shown item by item.
+
+## The goal
+
+Adding a price to a cart adds it to the total:
+
+```rattle file=cart/main.rt title="src/main.rt" lines="1-7"
+```
+
+```antt file=cart/Specs.antt title="specs/Lib.antt" lines="4-7"
+```
+
+```console output=cart/no-lemma show="^error: `|push :|goal returns"
+```
+
+The checker knows that `push` gives `old ++ [ value ]`, the old list with the price at the end. It does not know that `total` of such a list is `total old + price`.
+
+## Prove it
+
+```antt file=cart/Lib.antt title="proofs/Lib.antt" lines="6-11"
+```
+
+This is a proof by cases, written like a recursive function:
+
+1. For the empty list, `grind` can see it.
+2. For a list `x ∷ rest`, use the same lemma on the shorter `rest`.
+
+The last line adds the lemma to the facts that the default tactic may use.
+
+```console output=cart/proved show="Proved"
+```
+
+<Note>
+The whole file starts with a few `from ... use` lines. Get it from the [example files](https://github.com/rattle-foundation/docs/tree/main/examples/cart).
+</Note>
+
+<Try>
+Take `total-push` out of the `ruleset` line and keep the lemma. What does `prove` say?
+</Try>
+
+Next: [testing and proving](/docs/learn/testing-and-proving).

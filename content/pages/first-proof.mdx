@@ -1,0 +1,105 @@
+# Your first proof
+
+In about ten minutes you make a program, watch the checker refuse a bug that tests miss, fix it and get a proof. You need [Rattle on Linux](/docs/install).
+
+## Make a program
+
+```sh
+cargo-rattle new mid
+```
+
+```console output=mid/new
+```
+
+```sh
+cd mid
+```
+
+Open `src/main.rt` and replace everything in it with this:
+
+```rattle file=mid/overflow.rt title="src/main.rt"
+```
+
+`midpoint` returns the number halfway between `a` and `b`. The three lines above the body are its contract:
+
+<Contract fn="midpoint" requires={["a ≤ b"]} ensures={["a ≤ result", "result ≤ b"]} />
+
+- `requires` is what a caller has to make true. The function may rely on it.
+- `ensures` is what the function promises. `result` is the return value. `lower` and `upper` are names for the two promises.
+- `#[total]` promises that the function never panics and always returns.
+- `#[unconfined]` lets `main` print.
+
+Inside the braces you write `≤`, not `<=`. The braces hold a statement in AnTT, the language of the proofs. It never runs.
+
+## Run it
+
+```sh
+cargo-rattle run
+```
+
+```console output=mid/run-overflow show="^15|^50|^7|panicked|^attempt"
+```
+
+Three answers are right. The fourth never comes: `a + b` is larger than a `u32` can hold, so the program stops. You would have found this only by testing with huge numbers.
+
+## Ask the checker
+
+```sh
+cargo-rattle prove
+```
+
+```console output=mid/refused show="^error: `|values at this goal|goal overflow|theorem of"
+```
+
+The checker refuses. It did not run your program. It read the code and found numbers that break it:
+
+<Counterexample file="mid/overflow.rt" output="mid/refused" at={8} from={3} to={9} rows={[["a", "2147483648"], ["b", "2147483648"], ["a + b", "4294967296"], ["largest u32", "4294967295"]]} from_output={[["a", "2147483648"], ["b", "2147483648"]]} />
+
+`goal overflow_add-result, line 8` means: on line 8 there is an addition, and you still have to show that it fits. The output has more lines than these. [When a proof fails](/docs/when-a-proof-fails) walks through all of them.
+
+## Fix it
+
+Never form the sum. `b - a` can't go below zero, because `requires` says `a ≤ b`. Change line 8 to this:
+
+```rattle file=mid/fixed.rt title="src/main.rt, line 8" lines="8"
+```
+
+```sh
+cargo-rattle prove
+```
+
+```console output=mid/proved show="Proving|Proved|Made"
+```
+
+`Proved`. Now run the proved program:
+
+```sh
+target/prove/bin/mid
+```
+
+```console output=mid/bin
+```
+
+All four answers are right. And the proof shows, for every pair that `requires` allows, that the result lies between `a` and `b`.
+
+## Read your contract again
+
+A proof says that the code meets the contract. It does not say that the contract says enough. In `src/main.rt`, replace `midpoint` with this one. It promises only the upper bound and returns `a`.
+
+```rattle file=mid/weak.rt title="src/main.rt" lines="1-8"
+```
+
+```sh
+cargo-rattle prove
+```
+
+```console output=mid/weak show="Proved"
+```
+
+It is proved, and `midpoint` is not the middle any more. The checker can't know what you meant. After every yes, read your contracts.
+
+<Try>
+Put `ensures lower { a ≤ result }` back and keep the body `a`. Is it still proved? Now write a promise that `a` as a body can't meet when `b` is much larger than `a`.
+</Try>
+
+Next: [when a proof fails](/docs/when-a-proof-fails).

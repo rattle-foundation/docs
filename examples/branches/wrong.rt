@@ -1,0 +1,14 @@
+/// The larger of two numbers.
+#[total]
+fn larger(a: u32, b: u32) -> u32
+    ensures left { b ≤ a → result ≡ a }
+    ensures right { a ≤ b → result ≡ b }
+{
+    if a > b { b } else { a }
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", larger(3, 9));
+    println!("{}", larger(9, 3));
+}

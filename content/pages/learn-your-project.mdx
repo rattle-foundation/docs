@@ -1,0 +1,68 @@
+# In your project
+
+Five commands carry you through a working day.
+
+## new
+
+```sh
+cargo-rattle new hello
+```
+
+It writes `Rattle.json`, `src/main.rt`, `proofs/Lib.antt` and notes for coding agents. `Rattle.json` is what `Cargo.toml` is in Rust.
+
+## watch
+
+```sh
+cargo-rattle watch
+```
+
+It checks your code again each time you save. `check` covers names, types and borrows, and is quick. `proof` says whether the files are still the ones you proved. Ctrl+C stops it.
+
+```console output=hello/watch show="^cargo rattle watch|^check|^proof"
+```
+
+## prove
+
+```sh
+cargo-rattle prove
+```
+
+Checks every contract and proof. It also makes the program in `target/prove/bin/`.
+
+```sh
+cargo-rattle status
+```
+
+says what stands behind each function:
+
+```console output=hello/status
+```
+
+## doctor
+
+```sh
+cargo-rattle doctor
+```
+
+Says what is missing on your machine, with the command that fixes it.
+
+## try
+
+Have a Rust project? `try` says how much of it Rattle can build, on a copy. Your files stay as they are.
+
+```sh
+cargo-rattle try
+```
+
+For a small library with two functions it says:
+
+```console output=rust-project/try show="^Looked at|^Builds|^Build as|^Worth|Nothing was run"
+```
+
+"Builds" means that the compiler made code for it. Nothing is proved.
+
+<Note>
+`cargo-rattle build` and `run` prove nothing. They check each index, sum, division and shift while the program runs, as a Rust debug build does.
+</Note>
+
+More in the reference: [packages with cargo rattle](/docs/packages). Next: [how do I say it in a contract](/docs/how/contracts).

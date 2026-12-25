@@ -1,0 +1,40 @@
+$ cargo-rattle prove
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+     Proving branches v0.1.0 (.)
+error: `larger` has goals that its tactic doesn't prove
+ --> src/main.rt:3:1
+  |
+3 | fn larger(a: u32, b: u32) -> u32
+  | ^
+    values at this goal: in `larger` (src/main.rt:7), the `ensures clause-left` does not follow. a = 1, b = 0, then value = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
+    values at this goal: in `larger` (src/main.rt:7), the `ensures clause-right` does not follow. a = 0, b = 1, then value = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; }
+      ranges : { a : args.a < (2 ^ 32); b : args.b < (2 ^ 32); }
+      if-a-b : { value : ℕ; branch :
+      | inl way
+        if-a-b : { is : args.b < args.a; }
+        value-is : if-a-b.value ≡ args.b
+      | inr way
+        if-a-b : { is : args.a ≤ args.b; }
+        value-is : if-a-b.value ≡ args.a
+      }
+      ranges-if-a-b : { value : if-a-b.value < (2 ^ 32); }
+    goal returns-clause-left, line 7 : ⟦b ≤ a → result ≡ a⟧ where a = args.a, b = args.b, result = if-a-b.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- Take `known.args.a` = `1`, `known.if-a-b.value` = `0`, `known.args.b` = `0`: the hypotheses hold, and the goal fails, since `std.Path.◌≡◌ known.if-a-b.value known.args.a` does not hold
+    goal returns-clause-right, line 7 : ⟦a ≤ b → result ≡ b⟧ where a = args.a, b = args.b, result = if-a-b.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- Take `known.args.b` = `1`, `known.if-a-b.value` = `0`, `known.args.a` = `0`: the hypotheses hold, and the goal fails, since `std.Path.◌≡◌ known.if-a-b.value known.args.b` does not hold
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.branches.crate.needs use larger-returns-clause-left-goal
+      pub larger-returns-clause-left {𝓁} : larger-returns-clause-left-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      larger-returns-clause-left known = grind_qf
+
+found 1 error
+error: the theorem of `branches` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo rattle prove` again

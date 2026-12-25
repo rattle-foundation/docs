@@ -1,0 +1,11 @@
+#[total]
+fn sum_of_halves(a: u8, b: u8) -> u8 {
+    let (left, right) = (a / 2, b / 2);
+    prove! { left + right < 256 };
+    left + right
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", sum_of_halves(200, 100));
+}

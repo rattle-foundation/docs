@@ -1,0 +1,36 @@
+# Work with a project
+
+## Print something
+
+A function without a mark may not do input or output. Mark it `#[unconfined]`. Its contract then can't say anything about what it prints, so keep the logic in other functions and give those the contracts.
+
+```rattle file=bump/main.rt title="src/main.rt" lines="10-15"
+```
+
+## List every contract
+
+```sh
+cargo-rattle contracts
+```
+
+```console output=hello/contracts show="^hello \(|hello::double|hello::main|total|unconfined|fn double|requires|ensures|fn main"
+```
+
+It says what is written, not that it is proved. `cargo-rattle status` says that.
+
+## Check quickly without proving
+
+```sh
+cargo-rattle check
+```
+
+```console output=hello/check
+```
+
+## Try your own Rust code
+
+```sh
+cargo-rattle try path/to/your/project
+```
+
+It works on a copy and fetches nothing. Crates from crates.io can't be used yet. See [in your project](/docs/learn/your-project#try).

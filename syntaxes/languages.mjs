@@ -48,6 +48,12 @@ export const transformers = [
     // Rattle and AnTT stand side by side in these pages, so each block says which it is.
     name: 'rattle:label',
     pre(node) {
+      // What the compiler prints wraps; a program does not.
+      // Nobody pastes it, so it has no copy button: the command above it has one.
+      if (this.options.lang === 'console') {
+        this.addClassToHast(node, 'output');
+        node.properties.allowCopy = 'false';
+      }
       const label = labels[this.options.lang];
       if (label && !node.properties.title) node.properties.title = label;
     },

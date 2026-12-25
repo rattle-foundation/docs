@@ -1,0 +1,3 @@
+$ cargo-rattle new mid
+     Created binary (application) `mid` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)

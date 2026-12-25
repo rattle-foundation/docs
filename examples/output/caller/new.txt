@@ -1,0 +1,3 @@
+$ cargo-rattle new caller
+     Created binary (application) `caller` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)

@@ -1,0 +1,64 @@
+# When a proof fails
+
+A refusal is the normal answer while you work. It tells you where to look. Here is how to read it.
+
+## The message
+
+This is the refusal from [your first proof](/docs/first-proof), without the last part:
+
+```console output=mid/refused show="^error: `|--> |values at|requires :|ranges :|goal overflow"
+```
+
+Read it from the top.
+
+| Line | What it says |
+| --- | --- |
+| `midpoint has goals that its tactic doesn't prove` | A goal is a fact that has to be true for your code to be correct. The tactic is the program that tries to prove goals. |
+| `values at this goal` | The short answer, in your own names. These numbers satisfy everything that is known and break the claim. |
+| `requires`, `ranges` | What is known at that point. `ranges` comes from the types: a `u32` is below 2^32. |
+| `goal overflow_add-result, line 8` | What is left to show, and where. |
+
+The names `this-call`, `ThisCall` and `⟦ ⟧` are the checker's own notes. You can skip them.
+
+## Three questions
+
+<Path>
+
+1. **Are there numbers, and are they possible?** Then the code is wrong for them, or the contract asks for too much. Fix one of the two.
+2. **Is the goal true, but the checker can't see why?** Give it a fact: an [invariant](/docs/learn/loops) for a loop, an `ensures` on a function you call, or a `requires`.
+3. **Is it a fact about your own definitions?** Then you may need a [lemma](/docs/learn/lemmas).
+
+</Path>
+
+<Note>
+The numbers are a hint. With a loop whose invariant is too weak, they can be numbers that the program never reaches.
+</Note>
+
+## A wrong body
+
+`larger` promises to return the larger of two numbers. This body has its arms the wrong way round:
+
+```rattle file=branches/wrong.rt lines="1-8"
+```
+
+```console output=branches/wrong show="^error: `|values at"
+```
+
+Two promises, two refusals, each with numbers: `a = 1, b = 0` breaks `left`.
+
+## A caller that breaks `requires`
+
+`double` requires `x < 128`, and `main` calls `double(200)`:
+
+```console output=caller/refused show="^error: `|goal println"
+```
+
+The goal sits in `main`, the caller: `x < 128` where `x = 200`.
+
+<Try>
+In the package `mid`, put the fixed `midpoint` back, change `requires` to `b ≤ a` and run `cargo-rattle prove`. Which goals does it name now?
+</Try>
+
+Do not make a promise weaker to get a yes, unless it still says what you want.
+
+Next: [contracts](/docs/learn/contracts).

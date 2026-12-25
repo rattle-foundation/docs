@@ -1,0 +1,64 @@
+# Install
+
+One line, no administrator rights.
+
+<Systems>
+<System id="linux" name="Linux">
+
+```sh
+curl -fsSL https://rattlefoundation.org/install.sh | sh
+. ~/.rattle/env
+```
+
+You need x86-64 with AVX2, `curl`, Python 3.11 or newer and about 4 GB of free disk. The download is 314 MB. Ubuntu 24.04 has the right Python.
+
+The second line lets this terminal find Rattle. New terminals do by themselves.
+
+</System>
+<System id="windows" name="Windows">
+
+In PowerShell:
+
+```powershell
+irm https://rattlefoundation.org/install.ps1 | iex
+```
+
+You need Python 3.11 or newer. Then open a new terminal.
+
+Windows compiles and runs Rattle programs, but it can't prove them yet. To follow these docs to the proofs, use Linux. More on [Rattle on Windows](/docs/windows).
+
+</System>
+<System id="macos" name="macOS">
+
+This release has no Rattle compiler for the Mac. It has the proof checker AnTT alone; the [website's install page](https://rattlefoundation.org/install/) says how to get it.
+
+To write and prove Rattle code on a Mac, use a Linux machine or a Linux virtual machine with an x86-64 processor.
+
+</System>
+</Systems>
+
+## Check that it works
+
+```sh
+cargo-rattle --version
+```
+
+```console output=hello/version
+```
+
+Then ask Rattle to look at your machine. It builds and proves a small trial package and says what is missing.
+
+```sh
+cargo-rattle doctor
+```
+
+```console output=hello/doctor show="Compiler runs|Standard library|Memory|AVX2|C compiler|fix:|Trial|warning|Linux"
+```
+
+A missing C compiler is fine for these docs. You need one for programs that call C code.
+
+<Note>
+You will see `cargo rattle` in messages and in other pages. It is the same program as `cargo-rattle`. The spelling with a space works if you have Cargo; the installer does not bring Cargo.
+</Note>
+
+Next: [your first proof](/docs/first-proof).

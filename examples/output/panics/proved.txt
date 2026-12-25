@@ -1,0 +1,8 @@
+$ cargo-rattle prove
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+     Proving panics v0.1.0 (.)
+     Proving the program `panics` as a whole
+      Proved `panics` (5 steps, 5.9s)
+        Made the proved program target/prove/bin/panics
+note: this proof is for no features (another feature set is another program).
+note: this rests on this compiler's own checker, which is not itself verified, and on the logic and the standard library's proofs, which are taken from the proof kit, which was checked when it was made. It says that the code meets its contracts (specs/), and nothing about whether they say enough: read them.

@@ -1,0 +1,3 @@
+$ target/prove/bin/lookup
+Some(21)
+None

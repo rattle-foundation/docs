@@ -1,0 +1,12 @@
+#[total]
+fn double(x: u8) -> u8
+    requires { x < 128 }
+    ensures { result ≡ x + x }
+{
+    x + x
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", double(200));
+}

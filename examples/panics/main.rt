@@ -1,0 +1,17 @@
+/// Divides, and says `None` instead of failing.
+#[never_panics]
+fn ratio(a: u32, b: u32) -> Option<u32>
+    ensures zero { b ≡ 0 → result ≡ None }
+{
+    if b == 0 {
+        None
+    } else {
+        Some(a / b)
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("{:?}", ratio(10, 2));
+    println!("{:?}", ratio(10, 0));
+}

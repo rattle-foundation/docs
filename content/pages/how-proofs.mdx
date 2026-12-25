@@ -1,0 +1,39 @@
+# Get a proof through
+
+## Give a fact inside a body
+
+`prove!` states a fact once, in the middle of your code. It becomes a goal, later goals can use it, and it never runs.
+
+```rattle file=fact/main.rt title="src/main.rt" lines="1-6"
+```
+
+```console output=fact/proved show="Proved"
+```
+
+## Prove something about a loop
+
+Give the loop an invariant in `proofs/Invariants.antt`. See [loops](/docs/learn/loops).
+
+## Answer one goal yourself
+
+The refusal prints the text to paste, under `otherwise answer each goal in proofs/`:
+
+```console output=cart/no-lemma show="from Rattle|pub add_item|add_item-returns known|mod proofs|ThisTarget$|answer each goal"
+```
+
+Replace `grind_qf` with your proof. For the [cart](/docs/learn/lemmas), that is the fact from `push` and a lemma:
+
+```antt file=cart/Answer.antt title="proofs/Lib.antt" lines="17-18"
+```
+
+```console output=cart/answered show="Proved"
+```
+
+## Check in a script
+
+`cargo-rattle prove` ends with exit status 0 for a yes and 101 for a no, so a script can stop on it.
+
+```console output=bump/exit show="Proved|exit status"
+```
+
+`prove` may reuse results of an earlier run. For a verdict that others rely on, run `cargo-rattle prove --no-cache`.

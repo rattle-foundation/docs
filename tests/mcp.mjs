@@ -24,7 +24,7 @@ await withServer(async (base) => {
     assert.deepEqual(tools.map((t) => t.name).sort(), ['get_page', 'list_pages', 'search']);
     assert.ok(tools.every((t) => t.annotations?.readOnlyHint));
 
-    assert.match((await call('list_pages', {})).text, /^first-proof — Your first proof in Rattle/m);
+    assert.match((await call('list_pages', {})).text, /^first-proof — Your first proof \(Start\)/m);
     const found = JSON.parse((await call('search', { query: 'loop invariant', limit: 3 })).text);
     assert.equal(found.length, 3);
     assert.ok(found.some((f) => f.page === 'language/loops'), JSON.stringify(found.map((f) => f.page)));

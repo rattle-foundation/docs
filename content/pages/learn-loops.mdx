@@ -1,0 +1,64 @@
+# Loops
+
+A loop may run any number of times, so the checker can't follow it turn by turn. You give it one sentence that is true at every turn: the loop invariant.
+
+## The function
+
+It counts the readings above a limit.
+
+```rattle file=spikes/main.rt title="src/main.rt" lines="1-12"
+```
+
+The promise uses a word that Rust does not have, `above`. You define it in `specs/`. It says what the right answer is: nothing for an empty list, otherwise 1 or 0 for the first number plus the answer for the rest.
+
+```antt file=spikes/Specs.antt title="specs/Lib.antt"
+```
+
+`x ∷ rest` is a list with first item `x`. An AnTT file imports nothing by itself, hence the `from ... use` lines.
+
+Prove it now and the checker says what it is missing:
+
+```console output=spikes/no-invariant show="^error: `|each loop's invariant|goal overflow_add|goal returns"
+```
+
+`each loop's invariant is ⊤` means: about this loop, nothing is known.
+
+## Find the sentence
+
+Watch the loop run. What you counted so far changes, and what is left to count changes. Their sum does not.
+
+<Invariant list={[3, 9, 4, 12, 7]} limit={5} />
+
+That is the invariant: `count` plus the answer for what is left equals the answer for the whole list.
+
+```antt file=spikes/Invariants.antt title="proofs/Invariants.antt"
+```
+
+- `loop-x` is the loop, named after its variable.
+- `λ now.` is a closure, like `|now|` in Rust. `now` is the state at the start of a turn.
+- `now.x-iterator` is the list that the loop has not seen yet.
+- The part after `×` ("and") keeps `count` small enough that `count + 1` fits.
+- The first two lines and `{𝓁}` are the same in every such file.
+
+```console output=spikes/proved show="Proved"
+```
+
+## An off-by-one that a test misses
+
+Change `>` to `>=`. No reading equals 5, so the program prints the same as before:
+
+```console output=spikes/off-by-one-run show="readings"
+```
+
+The proof refuses it, at the invariant:
+
+```console output=spikes/off-by-one show="^error: `|goal loop-x-preserved|theorem of"
+```
+
+`preserved` means: a turn of the loop can break the sentence.
+
+<Try>
+Count the readings that are below the limit. Change `specs/Lib.antt` first, then the code. Does the invariant need to change?
+</Try>
+
+Next: [lists](/docs/learn/lists).

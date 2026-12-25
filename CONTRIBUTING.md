@@ -6,10 +6,11 @@ Pages from the main repository (their "Source file" link points to `rattle-found
 
 ## Add a page
 
-1. Create `content/pages/NAME.md` (or `.mdx`). Start it with one `# Title`.
+1. Create `content/pages/NAME.mdx` (or `.md`). Start it with one `# Title`.
 2. Add one line to `docs.toml`: `{ url = "NAME", local = "content/pages/NAME.md", name = "...", about = "..." }`.
 3. Link other pages as `/docs/language/loops`. Name the language of every code block.
-4. Run `npm ci`, `npm run build` and `npm test`.
+4. Programs and outputs come from `examples/`, never typed into the page (see `examples/README.md`).
+5. Run `npm ci`, `npm run build` and `npm test`.
 
 ## Writing
 

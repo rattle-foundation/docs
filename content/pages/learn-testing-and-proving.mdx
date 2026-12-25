@@ -1,0 +1,42 @@
+# Testing and proving
+
+Keep your tests. A test tells you what the program does on a machine. A proof tells you what the code does for every input, under a list of [things you trust](/docs/what-a-proof-means).
+
+## A test that passes, a proof that does not
+
+```rattle file=tests/main.rt title="src/main.rt" lines="1-12"
+```
+
+With 9 and 4 the function is right, so this test would pass. The checker asks about all pairs:
+
+```console output=tests/refused show="^error: `|values at"
+```
+
+`a = 0, b = 1`: the subtraction goes below zero.
+
+```rattle file=tests/fixed.rt title="src/main.rt" lines="1-8"
+```
+
+```console output=tests/proved show="Proved"
+```
+
+## What happens to your #[test] functions
+
+In a package made with `cargo-rattle new`, nothing runs them: `cargo-rattle test` needs the Bazel build tool. `prove` checks them like any other function. A function without `#[total]` may panic, so a test that is bound to fail can still be proved:
+
+```rattle file=testfail/main.rt title="src/main.rt" lines="1-4"
+```
+
+```console output=testfail/proved show="Proved"
+```
+
+To try examples, call them from `main` and use `cargo-rattle run`.
+
+| | A test | A proof |
+| --- | --- | --- |
+| Covers | the inputs you wrote | every input that `requires` allows |
+| Runs your program | yes | no |
+| Finds that the contract is wrong for your purpose | sometimes | no |
+| Needs a machine like the real one | yes | the proof works on a model of it |
+
+Next: [in your project](/docs/learn/your-project).

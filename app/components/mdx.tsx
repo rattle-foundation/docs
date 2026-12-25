@@ -1,5 +1,6 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { ComponentProps } from 'react';
+import { Compare, Contract, CounterexampleView, InputSquare, Invariant, Note, Path, Side, System, Systems, Try } from './learn';
 
 const Anchor = defaultMdxComponents.a ?? 'a';
 
@@ -19,4 +20,4 @@ function code({ children, ...props }: ComponentProps<'code'>) {
   );
 }
 
-export const mdxComponents = { ...defaultMdxComponents, a, code };
+export const mdxComponents = { ...defaultMdxComponents, a, code, Compare, Contract, CounterexampleView, InputSquare, Invariant, Note, Path, Side, System, Systems, Try };

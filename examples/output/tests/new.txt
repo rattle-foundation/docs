@@ -1,0 +1,3 @@
+$ cargo-rattle new tests
+     Created binary (application) `tests` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)

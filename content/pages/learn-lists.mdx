@@ -1,0 +1,37 @@
+# Lists
+
+In a proof, a slice or a `Vec` is a list. `readings.now` is the list behind the reference `readings`.
+
+## Indexing
+
+`readings[index]` creates a goal: `index` is in range.
+
+```rattle file=lookup/main.rt title="src/main.rt" lines="1-13"
+```
+
+- `get_elem?` is the lookup of a list: `Some v` if there is a `v` at that place, `None` if not.
+- So the promise is exact: `Some` of the right element when `index` is in range, `None` when it is not.
+- The `ghost` line imports `get_elem?` for the contract.
+
+The `None` case needs one more fact: a list has nothing past its end. The rule set `elements` knows it. Put this in `proofs/Lib.antt`:
+
+```antt file=lookup/Lib.antt title="proofs/Lib.antt"
+```
+
+```console output=lookup/proved show="Proved"
+```
+
+## One character wrong
+
+Write `<=` instead of `<`:
+
+```console output=lookup/off-by-one show="^error: `|goal in_bounds"
+```
+
+`in_bounds-readings` on line 9: `index < length readings` is not known. The `if` now lets `index` equal the length.
+
+<Try>
+Write `first_or(readings, default)`. It returns the first reading, or `default` for an empty slice. Promise both cases.
+</Try>
+
+Next: [structs](/docs/learn/structs).

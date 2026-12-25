@@ -1,0 +1,47 @@
+$ cargo-rattle prove
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+     Proving spikes v0.1.0 (.)
+error: `count_above` has goals that its tactic doesn't prove
+ --> src/main.rt:2:1
+  |
+2 | fn count_above(readings: &[u32], limit: u32) -> usize
+  | ^
+    given loop-x : count_above-loop-x → Type κ
+      -- count_above-loop-x is { this-call : ThisCall; args : { readings : slice-RefSlice-Value ℕ; limit : ℕ; }; readings : slice-RefSlice-Value ℕ; limit : ℕ; count : ℕ; count-initial : ℕ; x-iterator : slice-iter-Iter-Value ℕ; x-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
+      this-call : ThisCall
+      args : { readings : slice-RefSlice-Value ℕ; limit : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      ranges : { readings-length : (2 * (length args.readings.now)) < (address_space target); readings-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.readings.now; limit : args.limit < (2 ^ 32); }
+      into_iter : { result : slice-iter-Iter-Value ℕ; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.readings, result = into_iter.result; }; }
+      loop-x : { count : ℕ; x-iterator : slice-iter-Iter-Value ℕ; is-finite : ((slice-iter-impl-Iterator-for-Iter-a-T-members ℕ).remaining.at_most loop-x.x-iterator) < endless; invariant : count_above.loop-x { this-call = this-call; args = args; readings = args.readings; limit = args.limit; count = loop-x.count; x-iterator = loop-x.x-iterator; count-initial = 0; x-iterator-initial = into_iter.result; target = target; }; }
+      ranges-loop-x : { count : loop-x.count < (address_space target); }
+      borrow-next : { new : slice-iter-Iter-Value ℕ; }
+      next : { result : option-Option-Value (RefValue ℕ); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-x.x-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue ℕ) → (next.result ≡ option-Option-make-Some (RefValue ℕ) this-field-0) → this-field-0.now < (2 ^ 32); }; }
+      in-Some : { field-0 : RefValue ℕ; is : next.result ≡ option-Option-make-Some (RefValue ℕ) in-Some.field-0; }
+      ranges-x : { x : in-Some.field-0.now < (2 ^ 32); }
+      if-x-limit : { is : args.limit ≤ in-Some.field-0.now; }
+      -- no longer known: if-x-limit
+      if-x-limit : { count : ℕ; branch :
+      | inl way
+        if-x-limit : { is : args.limit ≤ in-Some.field-0.now; }
+        count : { result : ℕ; is : count.result ≡ loop-x.count + 1; range : count.result < (address_space target); }
+        count-is : if-x-limit.count ≡ count.result
+      | inr way
+        if-x-limit : { is : in-Some.field-0.now < args.limit; }
+        count-is : if-x-limit.count ≡ loop-x.count
+      }
+      ranges-if-x-limit : { count : if-x-limit.count < (address_space target); }
+    goal loop-x-preserved, line 6 : count_above.loop-x { this-call = this-call; args = args; readings = args.readings; limit = args.limit; count = if-x-limit.count; x-iterator = borrow-next.new; count-initial = 0; x-iterator-initial = into_iter.result; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.spikes.crate.needs use count_above-loop-x-preserved-goal
+      pub count_above-loop-x-preserved {𝓁} : count_above-loop-x-preserved-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      count_above-loop-x-preserved known = grind_qf
+
+found 1 error
+error: the theorem of `spikes` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo rattle prove` again

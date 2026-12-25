@@ -1,0 +1,15 @@
+/// Adds one to a counter.
+#[total]
+fn bump(counter: &mut u32)
+    requires { counter.old < 1000 }
+    ensures { counter.new ≡ counter.old + 1 }
+{
+    *counter += 1;
+}
+
+#[unconfined]
+fn main() {
+    let mut hits = 41;
+    bump(&mut hits);
+    println!("{}", hits);
+}

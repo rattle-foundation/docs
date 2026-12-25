@@ -1,0 +1,20 @@
+/// The discount in percent, or 0 without a code.
+#[total]
+fn discount(code: Option<u32>) -> u32
+    ensures none { code ≡ None → result ≡ 0 }
+    ensures capped { result ≤ 50 }
+{
+    match code {
+        Some(percent) => {
+            if percent <= 50 { percent } else { 50 }
+        }
+        None => 0,
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("{}", discount(Some(20)));
+    println!("{}", discount(Some(90)));
+    println!("{}", discount(None));
+}

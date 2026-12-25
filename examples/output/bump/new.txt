@@ -1,0 +1,3 @@
+$ cargo-rattle new bump
+     Created binary (application) `bump` package
+       Wrote AGENTS.md, CLAUDE.md, GEMINI.md for coding agents (`--no-agents` leaves them out)
