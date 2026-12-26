@@ -15,7 +15,7 @@ const write = (file, data) => {
 const pages = site.pages.map((p) => ({ ...p, body: readFileSync(join('generated/md', `${p.url}.md`), 'utf8') }));
 for (const p of pages) write(join(out, 'docs', `${p.url}.md`), p.body);
 
-const intro = `> Rattle is a Rust-like language whose contracts and proofs are written in AnTT, a proof assistant. These pages are for ${site.release}.`;
+const intro = `> Rattle is a programming language that proves your code does what you say it does. You write functions as in Rust, and contracts and proofs in AnTT, a proof assistant. These pages are for ${site.release}.`;
 const list = site.groups
   .map(({ name }) => `## ${name}\n\n${pages.filter((p) => p.group === name).map((p) => `- [${p.title}](${SITE_URL}/docs/${p.url}.md): ${p.about}`).join('\n')}`)
   .join('\n\n');

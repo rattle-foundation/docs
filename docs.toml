@@ -11,7 +11,7 @@ tag = "v0.1.0-preview.3"
 [[group]]
 name = "Start"
 pages = [
-  { url = "what-is-rattle", local = "content/pages/what-is-rattle.mdx", name = "What is Rattle?", about = "A Rust-like language that checks what your functions promise. One screen, one example." },
+  { url = "what-is-rattle", local = "content/pages/what-is-rattle.mdx", name = "What is Rattle?", about = "A programming language that proves your code does what you say it does. One screen, one example." },
   { url = "install", local = "content/pages/install.mdx", name = "Install", about = "Get Rattle on Linux or Windows, and check that it works." },
   { url = "first-proof", local = "content/pages/first-proof.mdx", name = "Your first proof", about = "From a new package to a proved function, in about ten minutes." },
   { url = "when-a-proof-fails", local = "content/pages/when-a-proof-fails.mdx", name = "When a proof fails", about = "How to read the message, and the numbers that break your code." },
