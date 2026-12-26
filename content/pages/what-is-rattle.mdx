@@ -9,7 +9,7 @@ You write a function as you would in Rust and state above it what it guarantees.
 
 <Contract fn="midpoint" requires={["a ≤ b"]} ensures={["a ≤ result", "result ≤ b"]} />
 
-Run `cargo-rattle prove` and you get a yes or a no. A yes holds for every pair of numbers that `requires` allows. A no names the line, and often the numbers that break it.
+Run `cargo-rattle prove` and you get a yes or a no. A yes holds for every pair of numbers that `requires` allows. `#[total]` adds that the function always returns; without it, the promise is about the calls that do. A no names the line, and often the numbers that break it.
 
 ```console output=mid/proved show="^ +Proved"
 ```
