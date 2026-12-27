@@ -6,7 +6,7 @@
 # A new release needs one changed line: `tag`. The build stops if a listed file or a linked page is missing.
 
 repo = "https://github.com/rattle-foundation/rattle"
-tag = "v0.1.0-preview.3"
+tag = "v0.1.0-preview.4"
 
 [[group]]
 name = "Start"
@@ -88,6 +88,8 @@ pages = [
   { url = "libraries", file = "stack/README.md", name = "The libraries", about = "The libraries for building apps in Rattle, and how far each is proved." },
   { url = "web-app", file = "stack/GUIDE.md", name = "Build a web app", about = "A page, a JSON API, a form, a login and PostgreSQL, step by step." },
   { url = "windows", file = "rattle/docs/windows.md", name = "Rattle on Windows", about = "Get the compiler onto Windows, and what does not work there yet." },
+  { url = "from-rust", file = "rattle/docs/RUST.md", name = "Call Rattle from Rust", about = "Keep a Cargo project and call one proved function from it." },
+  { url = "debugging", file = "rattle/docs/DEBUGGING.md", name = "Debugging", about = "What a debugger shows of a Rattle program." },
   { url = "package-layout", file = "rattle/docs/package-layout.md", name = "Layout of the downloads", about = "What is in a release, for tools that install it." },
 ]
 

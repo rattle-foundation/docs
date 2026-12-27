@@ -61,4 +61,8 @@ The proof refuses it, at the invariant:
 Count the readings that are below the limit. Change `specs/Lib.antt` first, then the code. Does the invariant need to change?
 </Try>
 
+## Let `prove` guess
+
+For a small function with a loop, `cargo-rattle prove --fill` can guess the invariant. It works where `proofs/` holds only the `Lib.antt` that `new` wrote, it keeps a guess only if the ordinary proof accepts it, and it finds nothing for many loops. Read what it wrote into `proofs/`.
+
 Next: [lists](/docs/learn/lists).

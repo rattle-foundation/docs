@@ -1,6 +1,6 @@
 # In your project
 
-Five commands carry you through a working day.
+Seven commands carry you through a working day.
 
 ## new
 
@@ -37,6 +37,22 @@ says what stands behind each function:
 
 ```console output=hello/status
 ```
+
+## test
+
+```sh
+cargo-rattle test
+```
+
+Runs your `#[test]` functions. It proves nothing.
+
+## strength
+
+```sh
+cargo-rattle strength
+```
+
+For each `pub fn` it says `fixed`, `loose` or `open`: whether the contract allows only one result. It needs Linux.
 
 ## doctor
 

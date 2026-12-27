@@ -15,7 +15,7 @@ For Linux on x86-64 there is a second theorem, proved once about the compiler: a
 
 ## What a yes does not say
 
-- **That your contract is what you meant.** `ensures true` is proved by anything.
+- **That your contract is what you meant.** `ensures true` is proved by anything. `cargo-rattle strength` asks of each `pub fn` whether its contract allows only one result.
 - **That every function returns.** Only `#[total]` promises that. A function without it may panic or run forever and still be proved.
 - **That the machine has enough room.** The program may still stop because it runs out of stack or memory.
 - **Anything about time, memory use or side channels.**
