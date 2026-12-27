@@ -80,6 +80,16 @@ write(
 
 /docs/*.md
   Content-Type: text/markdown; charset=utf-8
+  Link: <${SITE_URL}/docs/:splat>; rel="canonical"
+
+/docs/*.data
+  X-Robots-Tag: noindex
+
+/search-index.json
+  X-Robots-Tag: noindex
+
+/llms-full.txt
+  X-Robots-Tag: noindex
 `,
 );
 console.log(`finish: ${pages.length} pages`);
