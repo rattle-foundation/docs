@@ -1,11 +1,12 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving spikes v0.1.0 (.)
 error: `count_above` has goals that its tactic doesn't prove
  --> src/main.rt:2:1
   |
 2 | fn count_above(readings: &[u32], limit: u32) -> usize
   | ^
+    values at this goal: in `count_above` (src/main.rt:6), "the invariant of loop `x` is kept" does not follow. readings.now = [0], limit = 0, now.x-iterator = [0], now.count = 0, then if-x-limit.count = 1, next.result = Some({ now: 0 }), in-Some.field-0.now = 0, borrow-next.new = [] fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
     given loop-x : count_above-loop-x → Type κ
       -- count_above-loop-x is { this-call : ThisCall; args : { readings : slice-RefSlice-Value ℕ; limit : ℕ; }; readings : slice-RefSlice-Value ℕ; limit : ℕ; count : ℕ; count-initial : ℕ; x-iterator : slice-iter-Iter-Value ℕ; x-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
       this-call : ThisCall
@@ -33,6 +34,12 @@ error: `count_above` has goals that its tactic doesn't prove
       }
       ranges-if-x-limit : { count : if-x-limit.count < (address_space target); }
     goal loop-x-preserved, line 6 : count_above.loop-x { this-call = this-call; args = args; readings = args.readings; limit = args.limit; count = if-x-limit.count; x-iterator = borrow-next.new; count-initial = 0; x-iterator-initial = into_iter.result; target = target; }
+      -- all that is known holds, and the goal fails, at readings.now = [0], limit = 0, now.x-iterator = [0], now.count = 0, if-x-limit.count = 1, borrow-next.new = [], next.result = Some({ now: 0 }), in-Some.field-0.now = 0
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- Take `Rattle.spikes.specs.above known.args.limit known.args.readings.now` = `0`, `Rattle.spikes.specs.above known.args.limit known.borrow-next.new` = `0`, `known.if-x-limit.count` = `1`
+      -- `known.borrow-next.new` = `std.List.[]`, `known.args.readings.now` = `std.List.◌∷◌ 0 std.List.[]`, `known.args.limit` = `0`, `known.target.pointer_size` = `RattleLanguage.Target.bits32`, `known.next.result` = `std.Option.some record {now = 0}`, `this_target.target.pointer_size` = `RattleLanguage.Target.bits32`, `known.loop-x.x-iterator` = `std.List.◌∷◌ 0 std.List.[]`,
+      -- `known.in-Some.field-0.now` = `0`, `known.loop-x.count` = `0`, and 11 more terms: the hypotheses hold, and the goal fails, since `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ known.if-x-limit.count (Rattle.spikes.specs.above known.args.limit known.borrow-next.new)) (Rattle.spikes.specs.above known.args.limit known.args.readings.now)`
+      -- does not hold
     if a goal is false, fix the code, its contract or an invariant
     otherwise answer each goal in proofs/, like this:
       from RattleGenerated.Prelude use ThisTarget
@@ -43,5 +50,5 @@ error: `count_above` has goals that its tactic doesn't prove
       count_above-loop-x-preserved known = grind_qf
 
 found 1 error
-error: the theorem of `spikes` failed, so nothing is proved
-help: change the code, its contract or proofs/, then run `cargo rattle prove` again
+error: the proof of `spikes` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

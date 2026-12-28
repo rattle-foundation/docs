@@ -42,6 +42,7 @@ pages = [
 [[group]]
 name = "What a proof means"
 pages = [
+  { url = "promises", file = "docs/promises.md", name = "What Rattle 0.1 promises", about = "What you can count on in 0.1, and what you cannot." },
   { url = "what-a-proof-means", local = "content/pages/what-a-proof-means.mdx", name = "What a proof means", about = "What `Proved` says, what it does not say, and what you still trust." },
 ]
 

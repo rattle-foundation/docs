@@ -1,5 +1,5 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving span v0.1.0 (.)
 error: `impl-Span-new` has goals that its tactic doesn't prove
   --> src/main.rt:18:5
@@ -13,9 +13,11 @@ error: `impl-Span-new` has goals that its tactic doesn't prove
       ranges : { start : args.start < (2 ^ 32); end : args.end < (2 ^ 32); }
     goal invariant_of-result, line 22 : Span-invariant-Span-as-written args.start args.end
       -- the invariant of `Span` is ⟦ordered : start ≤ end⟧
+      -- all that is known holds, and the goal fails, at start = 1, end = 0
       -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
       -- Take `known.args.start` = `1`, `known.args.end` = `0`: the hypotheses hold, and the goal fails, since `Prim.Native.Nat.◌≤◌ known.args.start known.args.end` does not hold
     goal returns-clause-refused, line 22 : ⟦end < start → result ≡ None⟧ where start = args.start, end = args.end, result = option-Option-make-Some Span-Value (Span-make-Span args.start args.end)
+      -- all that is known holds, and the goal fails, at start = 1, end = 0
       -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
       -- Take `known.args.start` = `1`, `known.args.end` = `0`: the hypotheses hold, and the goal fails, since `std.Path.◌≡◌ (Rattle.core.contracts.option-Option-make-Some {𝓁} Rattle.span.contracts.Span-Value (Rattle.span.crate.private.Span-make-Span {𝓁} known.args.start known.args.end)) std.Option.none`
       -- does not hold
@@ -29,5 +31,5 @@ error: `impl-Span-new` has goals that its tactic doesn't prove
       impl-Span-new-invariant_of-result known = grind_qf
 
 found 1 error
-error: the theorem of `span` failed, so nothing is proved
-help: change the code, its contract or proofs/, then run `cargo rattle prove` again
+error: the proof of `span` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

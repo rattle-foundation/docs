@@ -14,7 +14,7 @@ import { expand, mdxParser, plain, prepare } from './pages.mjs';
 
 const toml = parseToml(readFileSync('docs.toml', 'utf8'));
 const { repo: REPO, tag: TAG } = toml;
-const release = TAG.replace(/^v[\d.]+-preview\.(\d+)$/, 'Preview $1');
+const release = TAG.includes('-preview.') ? TAG.replace(/^v[\d.]+-preview\.(\d+)$/, 'Preview $1') : TAG.replace(/^v/, 'Rattle ');
 const pages = toml.group.flatMap((g) => g.pages.map((p) => ({ ...p, group: g.name })));
 const byFile = new Map(pages.filter((p) => p.file).map((p) => [p.file, p]));
 const byUrl = new Map(pages.map((p) => [p.url, p]));

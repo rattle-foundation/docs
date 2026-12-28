@@ -11,7 +11,7 @@ When `cargo-rattle prove` says `Proved` for a program:
 
 The proof is about the compiler's middle form of your code, called MIR. It lies between your source and the machine code.
 
-For Linux on x86-64 there is a second theorem, proved once about the compiler: an executable built with such a yes does only what the MIR allows, on a model of the processor and of Linux. Your `prove` run does not check this second theorem again.
+For Linux on x86-64 there is a second theorem, proved once about the compiler: an executable with such a verdict does only what the MIR allows, on a model of the processor and of Linux. That is the executable that `prove` writes to `target/prove/bin/`, not one that `build` or `run` makes from the same source. Your `prove` run does not check this second theorem again.
 
 ## What a yes does not say
 
@@ -33,7 +33,7 @@ For Linux on x86-64 there is a second theorem, proved once about the compiler: a
 | The proofs that come with the download | `prove` checks that the files are whole. `prove --recheck` checks them again from their texts. |
 
 <Note>
-Rattle is an early research preview. Nobody has audited it. Do not rely on it for something where a mistake costs a lot.
+Rattle 0.1 is early. Nobody has audited it. Do not rely on it for something where a mistake costs a lot.
 </Note>
 
-The full texts: [what "proved" means](/docs/what-is-proved), the [threat model](/docs/threat-model) and [platforms and proof levels](/docs/platforms).
+The full texts: [what Rattle 0.1 promises](/docs/promises), [what "proved" means](/docs/what-is-proved), the [threat model](/docs/threat-model) and [platforms and proof levels](/docs/platforms).

@@ -1,11 +1,12 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving lookup v0.1.0 (.)
 error: `reading` has goals that its tactic doesn't prove
  --> src/main.rt:5:1
   |
 5 | fn reading(readings: &[u32], index: usize) -> Option<u32>
   | ^
+    values at this goal: in `reading` (src/main.rt:9), "the index into `readings` is in bounds" does not follow. index = 0, readings.now = [], then len.result = 0, usize::BITS = 32 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
       this-call : ThisCall
       args : { readings : slice-RefSlice-Value ℕ; index : ℕ; }
       target : Target
@@ -14,6 +15,12 @@ error: `reading` has goals that its tactic doesn't prove
       len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.readings, result = len.result; }; range : len.result < (address_space target); }
       if-index-len : { is : args.index ≤ len.result; }
     goal in_bounds-readings, line 9 : args.index < (length args.readings.now)
+      -- all that is known holds, and the goal fails, at index = 0, readings.now = [], len.result = 0, usize::BITS = 32
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- Take `RattleTyping.Ranges.length_in {𝓁} Prim.Native.Nat.ℕ known.args.readings.now` = `0`, `known.args.index` = `0`, `known.args.readings.now` = `std.List.[]`, `known.target.pointer_size`
+      -- = `RattleLanguage.Target.bits32`, `this_target.target.pointer_size` = `RattleLanguage.Target.bits32`, `known.len.result` = `0`, `RattleLanguage.Target.word_bytes known.target` = `4`, `Prim.Native.Nat.◌^◌ 256 (RattleLanguage.Target.word_bytes known.target)`
+      -- = `4294967296`, `RattleSpecs.ThisTarget.usize_bits` = `32`, `Prim.Native.Nat.◌^◌ 2 RattleSpecs.ThisTarget.usize_bits` = `4294967296`: the hypotheses hold, and the goal fails, since `RattleTyping.Proofs.Citations.Less {𝓁} known.args.index (RattleTyping.Ranges.length_in {𝓁} Prim.Native.Nat.ℕ known.args.readings.now)`
+      -- does not hold
     if a goal is false, fix the code, its contract or an invariant
     otherwise answer each goal in proofs/, like this:
       from RattleGenerated.Prelude use ThisTarget
@@ -25,5 +32,5 @@ error: `reading` has goals that its tactic doesn't prove
 
 found 1 error
 help: a goal that starts `overflow_` or `in_bounds-` asks you to show that this sum, product or index stays in range: bound the arguments in a `requires`, or put `#![dialect(Rust)]` at the top of src/main.rt, where no proof of them is asked (they panic at run time, as they do in every build that is not `--unchecked`)
-error: the theorem of `lookup` failed, so nothing is proved
-help: change the code, its contract or proofs/, then run `cargo rattle prove` again
+error: the proof of `lookup` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

@@ -1,5 +1,5 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving numbers v0.1.0 (.)
 error: `mean` has goals that its tactic doesn't prove
  --> src/main.rt:3:1
@@ -11,6 +11,7 @@ error: `mean` has goals that its tactic doesn't prove
       args : { total : ℕ; count : ℕ; }
       ranges : { total : args.total < (2 ^ 32); count : args.count < (2 ^ 32); }
     goal nonzero_div-result, line 6 : 0 < args.count
+      -- all that is known holds, and the goal fails, at count = 0, total = 0
       -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
       -- Take `known.args.count` = `0`, `known.args.total` = `0`: the hypotheses hold, and the goal fails, since `Prim.Native.Nat.◌<◌ 0 known.args.count` does not hold
     if a goal is false, fix the code, its contract or an invariant
@@ -23,5 +24,5 @@ error: `mean` has goals that its tactic doesn't prove
       mean-nonzero_div-result known = grind_qf
 
 found 1 error
-error: the theorem of `numbers` failed, so nothing is proved
-help: change the code, its contract or proofs/, then run `cargo rattle prove` again
+error: the proof of `numbers` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo-rattle prove` again
