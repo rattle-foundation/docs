@@ -2,9 +2,19 @@
 
 In a proof, a `u32` is a plain whole number from 0 to 4294967295. Every `+`, `-`, `*`, `/` and every index creates a goal: show that this can't go wrong.
 
+Make a package for this page:
+
+```sh
+cd ~
+cargo-rattle new numbers
+cd numbers
+```
+
+Put each program in `src/main.rt`, in place of what is there, and run `cargo-rattle prove`.
+
 ## Division by zero
 
-```rattle file=numbers/no-requires.rt title="src/main.rt" lines="1-7"
+```rattle file=numbers/no-requires.rt title="src/main.rt"
 ```
 
 ```console output=numbers/refused show="^error: `|values at"
@@ -12,7 +22,7 @@ In a proof, a `u32` is a plain whole number from 0 to 4294967295. Every `+`, `-`
 
 With `count = 0` there is no mean. Say so in the contract:
 
-```rattle file=numbers/mean.rt title="src/main.rt" lines="1-8"
+```rattle file=numbers/mean.rt title="src/main.rt"
 ```
 
 ```console output=numbers/proved show="Proved"
@@ -22,7 +32,7 @@ With `count = 0` there is no mean. Say so in the contract:
 
 Sometimes you can't demand that the sum fits. Then return `None`, and promise when:
 
-```rattle file=numbers/option.rt title="src/main.rt" lines="1-8"
+```rattle file=numbers/option.rt title="src/main.rt"
 ```
 
 ```console output=numbers/option show="Proved"

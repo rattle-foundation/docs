@@ -4,9 +4,17 @@ In a proof, a slice or a `Vec` is a list. `readings.now` is the list behind the 
 
 ## Indexing
 
-`readings[index]` creates a goal: `index` is in range.
+`readings[index]` creates a goal: `index` is in range. Make a package for this page:
 
-```rattle file=lookup/main.rt title="src/main.rt" lines="1-13"
+```sh
+cd ~
+cargo-rattle new lookup
+cd lookup
+```
+
+Put this in `src/main.rt`, in place of what is there:
+
+```rattle file=lookup/main.rt title="src/main.rt"
 ```
 
 - `get_elem?` is the lookup of a list: `Some v` if there is a `v` at that place, `None` if not.

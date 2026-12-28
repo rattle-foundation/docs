@@ -4,12 +4,20 @@ A loop may run any number of times, so the checker can't follow it turn by turn.
 
 ## The function
 
-It counts the readings above a limit.
+It counts the readings above a limit. Make a package for this page:
 
-```rattle file=spikes/main.rt title="src/main.rt" lines="1-12"
+```sh
+cd ~
+cargo-rattle new spikes
+cd spikes
 ```
 
-The promise uses a word that Rust does not have, `above`. You define it in `specs/`. It says what the right answer is: nothing for an empty list, otherwise 1 or 0 for the first number plus the answer for the rest.
+The name matters: a proof file below uses it. Put this in `src/main.rt`, in place of what is there:
+
+```rattle file=spikes/main.rt title="src/main.rt"
+```
+
+The promise uses a word that Rust does not have, `above`. You define it in `specs/Lib.antt`, in a new folder `specs/`. It says what the right answer is: nothing for an empty list, otherwise 1 or 0 for the first number plus the answer for the rest.
 
 ```antt file=spikes/Specs.antt title="specs/Lib.antt"
 ```
@@ -29,7 +37,7 @@ Watch the loop run. What you counted so far changes, and what is left to count c
 
 <Invariant list={[3, 9, 4, 12, 7]} limit={5} />
 
-That is the invariant: `count` plus the answer for what is left equals the answer for the whole list.
+That is the invariant: `count` plus the answer for what is left equals the answer for the whole list. Put it in a new file, `proofs/Invariants.antt`:
 
 ```antt file=spikes/Invariants.antt title="proofs/Invariants.antt"
 ```

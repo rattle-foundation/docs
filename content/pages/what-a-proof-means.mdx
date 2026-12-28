@@ -15,7 +15,7 @@ For Linux on x86-64 there is a second theorem, proved once about the compiler: a
 
 ## What a yes does not say
 
-- **That your contract is what you meant.** `ensures true` is proved by anything. `cargo-rattle strength` asks of each `pub fn` whether its contract allows only one result.
+- **That your contract is what you meant.** `ensures { ⊤ }` promises nothing and is always proved. `cargo-rattle strength` asks of each `pub fn` whether its contract allows only one result.
 - **That every function returns.** Only `#[total]` promises that. A function without it may panic or run forever and still be proved.
 - **That the machine has enough room.** The program may still stop because it runs out of stack or memory.
 - **Anything about time, memory use or side channels.**
@@ -30,7 +30,7 @@ For Linux on x86-64 there is a second theorem, proved once about the compiler: a
 | The front end | It turns your source into MIR. A bug there means a proof of another program. Some bugs are known. |
 | The `rattle` program you run | Its source has the theorem. The binary itself is built without a verdict. |
 | The definitions and the models | They say what the code, the processor and Linux do. They are read and tested, not proved. |
-| The proofs that come with the download | `prove` checks that the files are whole. `prove --recheck` checks them again from their texts. |
+| The proofs that come with the download | `prove` checks that the files are whole. `prove --recheck` checks them again from their texts, which takes many minutes. |
 
 <Note>
 Rattle is an early research preview. Nobody has audited it. Do not rely on it for something where a mistake costs a lot.

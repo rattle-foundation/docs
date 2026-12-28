@@ -4,13 +4,23 @@ A struct can carry a rule that every value of it keeps. Code that makes one has 
 
 ## A span whose end is never before its start
 
+Make a package for this page:
+
+```sh
+cd ~
+cargo-rattle new span
+cd span
+```
+
+The two blocks below, one after the other, are its `src/main.rt`.
+
 ```rattle file=span/main.rt title="src/main.rt" lines="1-14"
 ```
 
 - `ghost ordered` is the rule, called an invariant. It exists in proofs, not in the program.
 - `impl Model` says how contracts see a `Span`: as the pair `(start, end)`, so `self.now.1` is the end.
 
-```rattle file=span/main.rt title="src/main.rt" lines="16-32"
+```rattle file=span/main.rt title="src/main.rt" lines="16-40"
 ```
 
 `len` subtracts with no check and no `requires`. It can't underflow, because every `Span` keeps the rule.

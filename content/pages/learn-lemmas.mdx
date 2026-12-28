@@ -4,12 +4,20 @@ A lemma is a small fact that you prove once, so that the checker can use it. You
 
 ## The goal
 
-Adding a price to a cart adds it to the total:
+Adding a price to a cart adds it to the total. Make a package for this page:
 
-```rattle file=cart/main.rt title="src/main.rt" lines="1-7"
+```sh
+cd ~
+cargo-rattle new cart
+cd cart
 ```
 
-```antt file=cart/Specs.antt title="specs/Lib.antt" lines="4-7"
+The name matters: the proofs use it. Put the program in `src/main.rt`, and `total` in a new file, `specs/Lib.antt`:
+
+```rattle file=cart/main.rt title="src/main.rt"
+```
+
+```antt file=cart/Specs.antt title="specs/Lib.antt"
 ```
 
 ```console output=cart/no-lemma show="^error: `|push :|goal returns"
@@ -19,7 +27,7 @@ The checker knows that `push` gives `old ++ [ value ]`, the old list with the pr
 
 ## Prove it
 
-```antt file=cart/Lib.antt title="proofs/Lib.antt" lines="6-11"
+```antt file=cart/Lib.antt title="proofs/Lib.antt"
 ```
 
 This is a proof by cases, written like a recursive function:
@@ -31,10 +39,6 @@ The last line adds the lemma to the facts that the default tactic may use.
 
 ```console output=cart/proved show="Proved"
 ```
-
-<Note>
-The whole file starts with a few `from ... use` lines. Get it from the [example files](https://github.com/rattle-foundation/docs/tree/main/examples/cart).
-</Note>
 
 <Try>
 Take `total-push` out of the `ruleset` line and keep the lemma. What does `prove` say?

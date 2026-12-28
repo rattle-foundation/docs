@@ -2,11 +2,21 @@
 
 The checker follows every path through your code. On each path it knows which way the condition went.
 
+Make a package for this page:
+
+```sh
+cd ~
+cargo-rattle new branches
+cd branches
+```
+
+Put each program in `src/main.rt`, in place of what is there, and run `cargo-rattle prove`.
+
 ## One promise for each case
 
 `→` reads as "if ... then".
 
-```rattle file=branches/larger.rt title="src/main.rt" lines="1-8"
+```rattle file=branches/larger.rt title="src/main.rt"
 ```
 
 ```console output=branches/proved show="Proved"
@@ -23,7 +33,7 @@ Swap the two arms and both promises break, each with its own numbers:
 
 A `match` works the same way. Each arm knows its pattern.
 
-```rattle file=branches/match.rt title="src/main.rt" lines="1-13"
+```rattle file=branches/match.rt title="src/main.rt"
 ```
 
 ```console output=branches/match show="Proved"

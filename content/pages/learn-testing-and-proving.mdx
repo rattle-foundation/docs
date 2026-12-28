@@ -4,7 +4,17 @@ Keep your tests. A test tells you what the program does on a machine. A proof te
 
 ## A test that passes, a proof that does not
 
-```rattle file=tests/main.rt title="src/main.rt" lines="1-12"
+Make a package for this page:
+
+```sh
+cd ~
+cargo-rattle new tests
+cd tests
+```
+
+Put each program in `src/main.rt`, in place of what is there, and run `cargo-rattle prove`.
+
+```rattle file=tests/main.rt title="src/main.rt"
 ```
 
 With 9 and 4 the function is right, so this test would pass. The checker asks about all pairs:
@@ -14,7 +24,7 @@ With 9 and 4 the function is right, so this test would pass. The checker asks ab
 
 `a = 0, b = 1`: the subtraction goes below zero.
 
-```rattle file=tests/fixed.rt title="src/main.rt" lines="1-8"
+```rattle file=tests/fixed.rt title="src/main.rt"
 ```
 
 ```console output=tests/proved show="Proved"
@@ -24,7 +34,7 @@ With 9 and 4 the function is right, so this test would pass. The checker asks ab
 
 `cargo-rattle test` runs them. `cargo-rattle prove` does not run them, and says how many it did not run. It checks them like any other function. A function without `#[total]` may panic, so a test that is bound to fail can still be proved:
 
-```rattle file=testfail/main.rt title="src/main.rt" lines="1-4"
+```rattle file=testfail/main.rt title="src/main.rt"
 ```
 
 ```console output=testfail/proved show="Proved"

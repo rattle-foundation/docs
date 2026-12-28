@@ -38,7 +38,7 @@ The numbers are a hint. With a loop whose invariant is too weak, they can be num
 
 `larger` promises to return the larger of two numbers. This body has its arms the wrong way round:
 
-```rattle file=branches/wrong.rt lines="1-8"
+```rattle file=branches/wrong.rt
 ```
 
 ```console output=branches/wrong show="^error: `|values at"
@@ -56,7 +56,7 @@ Two promises, two refusals, each with numbers: `a = 1, b = 0` breaks `left`.
 The goal sits in `main`, the caller: `x < 128` where `x = 200`.
 
 <Try>
-In the package `mid`, put the fixed `midpoint` back, change `requires` to `b ≤ a` and run `cargo-rattle prove`. Which goals does it name now?
+In the package `mid`, put the fixed `midpoint` back, change `requires` to `b ≤ a` and run `cargo-rattle prove`. Which goals does it name now? The calls in `main` break the new `requires`, so `main` has goals too.
 </Try>
 
 Do not make a promise weaker to get a yes, unless it still says what you want.

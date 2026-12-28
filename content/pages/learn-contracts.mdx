@@ -2,9 +2,19 @@
 
 A contract is a promise between a function and the code that calls it.
 
+Make a package for this page:
+
+```sh
+cd ~
+cargo-rattle new caller
+cd caller
+```
+
+Then put this in `src/main.rt`, in place of what is there:
+
 <Contract fn="double" requires={["x < 128"]} ensures={["result ≡ x + x"]} />
 
-```rattle file=caller/checked.rt title="src/main.rt" lines="1-7"
+```rattle file=caller/too-big.rt title="src/main.rt"
 ```
 
 - The caller has to prove `requires` at every call. Nothing checks it at run time.
@@ -14,14 +24,14 @@ Because of this, each function is checked on its own. A caller sees your contrac
 
 ## The caller keeps the promise
 
-Call `double(200)` and the refusal is in the caller:
+`main` calls `double(200)`. Run `cargo-rattle prove`: the refusal is in the caller.
 
 ```console output=caller/refused show="^error: `|goal println"
 ```
 
 Ask first, and it is proved:
 
-```rattle file=caller/checked.rt title="src/main.rt" lines="9-12"
+```rattle file=caller/checked.rt title="src/main.rt"
 ```
 
 ```console output=caller/proved show="Proved"
