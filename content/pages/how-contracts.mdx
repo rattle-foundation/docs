@@ -2,9 +2,9 @@
 
 ## Promise that it never panics
 
-`#[total]` promises that the function never panics and always returns. `#[never_panics]` promises the first half.
+`#[total]` promises that the function never panics and always returns. `#[never_panics]` promises the first half. Without a mark, `panic!`, `unwrap` and `assert!` may fail, and the proof still passes. Overflow and a bad index are refused.
 
-```rattle file=panics/main.rt title="src/main.rt" lines="1-11"
+```rattle file=panics/main.rt title="src/main.rt"
 ```
 
 ```console output=panics/proved show="Proved"
@@ -14,7 +14,7 @@
 
 For a `&mut`, `counter.old` is the value before the call and `counter.new` the value after it.
 
-```rattle file=bump/main.rt title="src/main.rt" lines="1-8"
+```rattle file=bump/main.rt title="src/main.rt"
 ```
 
 ```console output=bump/proved show="Proved"
@@ -26,7 +26,7 @@ For a `&`, there is one value: `items.now`.
 
 A plain `+` has to fit. If you want it to start again at zero, say `wrapping_add` and promise both cases:
 
-```rattle file=wrap/main.rt title="src/main.rt" lines="1-8"
+```rattle file=wrap/main.rt title="src/main.rt"
 ```
 
 ```console output=wrap/bin
@@ -38,4 +38,4 @@ Write a `requires`. Every call then has to prove it. See [contracts](/docs/learn
 
 ## Speak about a list
 
-`xs.now` is the list, `length xs.now` its length, and `get_elem? xs.now i` the item at `i`. See [lists](/docs/learn/lists).
+`xs.now` is the list, `length xs.now` its length, and `get_elem? xs.now i` the item at `i`. For `get_elem?`, write `ghost { from native.List use get_elem? };` at the top of the file. See [lists](/docs/learn/lists).

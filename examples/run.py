@@ -93,7 +93,7 @@ def main() -> None:
         tmp = Path(tmp).resolve()
         package = unpacked(opt.package, tmp / "package")
         printed = subprocess.run([package / "cargo-rattle", "--version"], text=True, capture_output=True, check=True).stdout
-        version = "v" + re.search(r"cargo rattle ([\w.-]+)", printed)[1]
+        version = "v" + re.search(r"cargo[ -]rattle ([\w.-]+)", printed)[1]
         results = {"version": printed}
         for project in projects:
             home = tmp / "home" / project["name"]

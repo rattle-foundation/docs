@@ -4,7 +4,7 @@
 
 `prove!` states a fact once, in the middle of your code. It becomes a goal, later goals can use it, and it never runs.
 
-```rattle file=fact/main.rt title="src/main.rt" lines="1-6"
+```rattle file=fact/main.rt title="src/main.rt"
 ```
 
 ```console output=fact/proved show="Proved"
@@ -21,9 +21,9 @@ The refusal prints the text to paste, under `otherwise answer each goal in proof
 ```console output=cart/no-lemma show="from Rattle|pub add_item|add_item-returns known|mod proofs|ThisTarget$|answer each goal"
 ```
 
-Replace `grind_qf` with your proof. For the [cart](/docs/learn/lemmas), that is the fact from `push` and a lemma:
+Replace `grind_qf` with your proof. Here is the whole file for the [cart](/docs/learn/lemmas), with a lemma and the fact from `push`:
 
-```antt file=cart/Answer.antt title="proofs/Lib.antt" lines="17-18"
+```antt file=cart/Answer.antt title="proofs/Lib.antt"
 ```
 
 ```console output=cart/answered show="Proved"

@@ -20,7 +20,7 @@ For Linux on x86-64 there is a second theorem, proved once about the compiler: a
 - **That the machine has enough room.** The program may still stop because it runs out of stack or memory.
 - **Anything about time, memory use or side channels.**
 - **Anything on Windows.** Nothing models it yet.
-- **Anything about foreign code.** A function written in another language has its contract assumed.
+- **Anything about foreign code.** `prove` refuses a program that calls a function written in another language. In a library, the contract of such a function is assumed.
 
 ## What you trust
 
@@ -30,7 +30,7 @@ For Linux on x86-64 there is a second theorem, proved once about the compiler: a
 | The front end | It turns your source into MIR. A bug there means a proof of another program. Some bugs are known. |
 | The `rattle` program you run | Its source has the theorem. The binary itself is built without a verdict. |
 | The definitions and the models | They say what the code, the processor and Linux do. They are read and tested, not proved. |
-| The proofs that come with the download | `prove` checks that the files are whole. `prove --recheck` checks them again from their texts, which takes many minutes. |
+| The proofs that come with the download | `prove` checks that the files are whole. `prove --recheck` checks them again from their texts, which takes many minutes and more than 6 GB of memory. |
 
 <Note>
 Rattle 0.1 is early. Nobody has audited it. Do not rely on it for something where a mistake costs a lot.

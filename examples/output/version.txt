@@ -1,1 +1,1 @@
-cargo rattle 0.1.0+113ebbb75951
+cargo-rattle 0.1.0+113ebbb75951
