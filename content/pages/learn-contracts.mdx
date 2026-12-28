@@ -24,7 +24,7 @@ Because of this, each function is checked on its own. A caller sees your contrac
 
 ## The caller keeps the promise
 
-`main` calls `double(200)`. Run `cargo-rattle prove`: the refusal is in the caller.
+`main` calls `double(200)`. Run `cargo-rattle prove`: the refusal is in the caller. The goal there is called `println!double-requires`, because the call is written inside `println!`.
 
 ```console output=caller/refused show="^error: `|goal println"
 ```

@@ -38,7 +38,7 @@ Sometimes you can't demand that the sum fits. Then return `None`, and promise wh
 ```console output=numbers/option show="Proved"
 ```
 
-The `if` asks `a <= u32::MAX - b`, which can't overflow itself. In the contract, `a + b` is safe to write: there the numbers have no upper limit.
+The `if` asks `a <= u32::MAX - b`, which can't overflow itself. In the contract, `a + b` is safe to write: there the numbers have no upper limit. So write the limit of a `u32` there as `2 ^ 32`, as in `a + b < 2 ^ 32`. A contract does not know the name `u32::MAX`.
 
 <Note>
 If you want a sum to wrap around, say `wrapping_add`. See [allow wrapping](/docs/how/contracts#allow-wrapping).

@@ -17,7 +17,7 @@ The name matters: a proof file below uses it. Put this in `src/main.rt`, in plac
 ```rattle file=spikes/main.rt title="src/main.rt"
 ```
 
-The promise uses a word that Rust does not have, `above`. You define it in `specs/Lib.antt`, in a new folder `specs/`. It says what the right answer is: nothing for an empty list, otherwise 1 or 0 for the first number plus the answer for the rest.
+The promise uses a word that Rust does not have, `above`. You define it in `specs/Lib.antt`, in a new folder `specs/`, and the contract calls it `specs.above`. It says what the right answer is: nothing for an empty list, otherwise 1 or 0 for the first number plus the answer for the rest.
 
 ```antt file=spikes/Specs.antt title="specs/Lib.antt"
 ```
