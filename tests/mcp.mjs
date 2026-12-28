@@ -28,6 +28,8 @@ await withServer(async (base) => {
     const found = JSON.parse((await call('search', { query: 'loop invariant', limit: 3 })).text);
     assert.equal(found.length, 3);
     assert.ok(found.some((f) => f.page === 'language/loops'), JSON.stringify(found.map((f) => f.page)));
+    for (const { excerpt } of JSON.parse((await call('search', { query: 'an', limit: 10 })).text))
+      assert.ok(excerpt.isWellFormed(), `an excerpt is cut inside a character: ${excerpt}`);
     assert.match((await call('search', { query: 'zzqqxxyy' })).text, /Nothing matches/);
     const page = await call('get_page', { page: 'language/loops' });
     assert.match(page.text, /^# /);

@@ -11,7 +11,7 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 import type { SharedProps } from 'fumadocs-ui/contexts/search';
 import { useEffect, useMemo, useState } from 'react';
-import { search, type Index } from '../../search/search';
+import { search, slice, type Index } from '../../search/search';
 
 let index: Promise<Index> | undefined;
 // One static file, loaded when the dialog is first opened.
@@ -49,7 +49,7 @@ export default function Search(props: SharedProps) {
       last = hit.page;
       const target = hit.section ? `${url}#${hit.section}` : url;
       if (hit.heading) out.push({ id: `${target}:heading`, url: target, type: 'heading', content: plain(hit.heading) });
-      if (hit.excerpt) out.push({ id: `${target}:text`, url: target, type: 'text', content: plain(hit.excerpt.slice(0, 120)) });
+      if (hit.excerpt) out.push({ id: `${target}:text`, url: target, type: 'text', content: plain(slice(hit.excerpt, 0, 120)) });
     }
     return out;
   }, [query, data]);

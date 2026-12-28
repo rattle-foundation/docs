@@ -29,6 +29,12 @@ function position(terms: string[], word: string) {
   return low;
 }
 
+/** `text.slice(from, to)` that keeps a character of two halves, such as 𝔸, whole. */
+export function slice(text: string, from: number, to: number) {
+  const edge = (at: number) => (/^[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text.slice(at - 1, at + 1)) ? at - 1 : at);
+  return text.slice(edge(from), edge(to));
+}
+
 export function search({ pages, sections, terms, postings }: Index, query: string, limit: number): Hit[] {
   const words = [...new Set(tokens(query))].slice(0, 12);
   const score = new Map<number, { sum: number; words: number }>();
@@ -62,7 +68,7 @@ export function search({ pages, sections, terms, postings }: Index, query: strin
         title: pages[p].title,
         section: anchor || null,
         heading: heading || null,
-        excerpt: `${from ? '…' : ''}${text.slice(from, from + 240)}${from + 240 < text.length ? '…' : ''}`,
+        excerpt: `${from ? '…' : ''}${slice(text, from, from + 240)}${from + 240 < text.length ? '…' : ''}`,
       };
     });
 }
