@@ -29,5 +29,5 @@ error: `impl-Span-new` has goals that its tactic doesn't prove
       impl-Span-new-invariant_of-result known = grind_qf
 
 found 1 error
-error: the theorem of `span` failed, so nothing is proved
-help: change the code, its contract or proofs/, then run `cargo rattle prove` again
+error: the proof of `span` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

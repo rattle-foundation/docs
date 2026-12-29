@@ -97,8 +97,8 @@ const PLAIN = {
       '| --- | --- | --- | --- | --- |',
       ...turns(list, limit).map((t) => `| ${t.seen.join(', ') || 'nothing'} | ${t.left.join(', ') || 'nothing'} | ${t.count} | ${t.rest} | ${t.count + t.rest} |`),
     ].join('\n'),
-  Counterexample: ({ file, at, rows }) =>
-    `The numbers that break line ${at} of ${code(file.split('/').pop())}:\n\n\`\`\`rattle\n${exampleFile(file).split('\n')[at - 1].trim()}\n\`\`\`\n\n${rows.map(([k, v]) => `- ${code(k)} = ${v}`).join('\n')}`,
+  Counterexample: ({ file, shown, at, rows }) =>
+    `The numbers that break line ${at} of ${code(shown ?? file.split('/').pop())}:\n\n\`\`\`rattle\n${exampleFile(file).split('\n')[at - 1].trim()}\n\`\`\`\n\n${rows.map(([k, v]) => `- ${code(k)} = ${v}`).join('\n')}`,
   Try: (_, inner) => quote(`**Try it.** ${inner}`),
   Note: (_, inner) => quote(inner),
   Compare: (_, inner) => inner,

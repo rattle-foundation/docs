@@ -23,5 +23,5 @@ error: `add_item` has goals that its tactic doesn't prove
       add_item-returns known = grind_qf
 
 found 1 error
-error: the theorem of `cart` failed, so nothing is proved
-help: change the code, its contract or proofs/, then run `cargo rattle prove` again
+error: the proof of `cart` failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

@@ -29,5 +29,5 @@ error: `distance` has goals that its tactic doesn't prove
 
 found 1 error
 help: a goal that starts `overflow_` or `in_bounds-` asks you to show that this sum, product or index stays in range: bound the arguments in a `requires`, or put `#![dialect(Rust)]` at the top of src/main.rt, where no proof of them is asked (they panic at run time, as they do in every build that is not `--unchecked`)
-error: the theorem of the tests of `tests` failed, so nothing is proved
-help: change the code, its contract or proofs/, then run `cargo rattle prove` again
+error: the proof of `tests` with its tests failed, so nothing is proved
+help: change the code, its contract or proofs/, then run `cargo-rattle prove` again
