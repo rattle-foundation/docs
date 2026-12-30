@@ -1,5 +1,6 @@
 // The pictures and boxes of the pages written here. Each one has a plain-Markdown form in scripts/pages.mjs.
 import { Children, isValidElement, type ReactElement, type ReactNode, useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import { turns } from '../lib/turns';
 
 /** A contract as a promise in two directions. */
@@ -200,19 +201,21 @@ export function Path({ children }: { children: ReactNode }) {
 
 type System = { id: string; name: string; children: ReactNode };
 
-/** One block for each system, and a small picker that starts at the reader's own. Without scripts all show. */
+/** One block for each system, and a small picker that starts at the one in the address, else at the reader's own. Without scripts all show. */
 export function Systems({ children }: { children: ReactNode }) {
   const systems = Children.toArray(children).filter(isValidElement) as ReactElement<System>[];
   const [picked, setPicked] = useState<string>();
+  const { hash, key } = useLocation();
   useEffect(() => {
+    const named = systems.find(({ props }) => `#${props.id}` === hash)?.props.id;
     const agent = navigator.userAgent;
-    setPicked(/Windows/.test(agent) ? 'windows' : /Macintosh|iPhone|iPad/.test(agent) ? 'macos' : 'linux');
-  }, []);
+    setPicked((before) => named ?? before ?? (/Windows/.test(agent) ? 'windows' : /Macintosh|iPhone|iPad/.test(agent) ? 'macos' : 'linux'));
+  }, [hash, key]);
   return (
     <div className="systems" data-picked={picked}>
       <div className="picker not-prose" role="group" aria-label="Your system">
         {systems.map(({ props }) => (
-          <button key={props.id} type="button" aria-pressed={picked === props.id} onClick={() => setPicked(props.id)}>
+          <button key={props.id} id={props.id} type="button" aria-pressed={picked === props.id} onClick={() => setPicked(props.id)}>
             {props.name}
           </button>
         ))}

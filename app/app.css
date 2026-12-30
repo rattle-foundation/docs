@@ -185,7 +185,7 @@ pre, code { font-variant-ligatures: none; }
 /* One install block for each system */
 .systems { margin-block: 2rem; }
 .picker { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: var(--radius-l); background: var(--surface-2); }
-.picker button { min-height: 2.5rem; padding-inline: 1.125rem; border-radius: var(--radius-m); font-weight: 600; color: var(--fg-muted); cursor: pointer; transition: transform var(--t-press) var(--ease-out), background-color var(--t-ui) ease, color var(--t-ui) ease; }
+.picker button { scroll-margin-top: 7rem; min-height: 2.5rem; padding-inline: 1.125rem; border-radius: var(--radius-m); font-weight: 600; color: var(--fg-muted); cursor: pointer; transition: transform var(--t-press) var(--ease-out), background-color var(--t-ui) ease, color var(--t-ui) ease; }
 .picker button[aria-pressed='true'] { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line-strong); }
 @media (prefers-reduced-motion: no-preference) { .picker button:active { transform: scale(0.97); } }
 /* Scripts set the theme's class on <html> before the page shows; then one system shows from the start. */

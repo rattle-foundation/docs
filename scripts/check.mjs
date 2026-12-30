@@ -1,4 +1,4 @@
-// Every link and every section named in the built pages has to exist.
+// Every link and every section named in the built pages or in the search has to exist.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_URL } from '../site.config.mjs';
@@ -37,6 +37,14 @@ for (const name of files) {
       errors.push(`${address} links to ${link}: no such section`);
   }
 }
+const index = JSON.parse(readFileSync(join(out, 'search-index.json'), 'utf8'));
+for (const [page, , anchor] of index.sections) {
+  if (!anchor) continue;
+  count++;
+  const { url } = index.pages[page];
+  if (!read(fileOf(`/docs/${url}`)).ids.has(anchor)) errors.push(`the search links to /docs/${url}#${anchor}: no such section`);
+}
+
 if (errors.length) {
   console.error([...new Set(errors)].join('\n'));
   process.exit(1);
