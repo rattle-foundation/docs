@@ -32,7 +32,7 @@ With 9 and 4 the function is right, so this test would pass. The checker asks ab
 
 ## What happens to your #[test] functions
 
-`cargo-rattle test` runs them. `cargo-rattle prove` does not run them, and says how many it did not run. It checks them like any other function. A function without `#[total]` may panic, so a test that is bound to fail can still be proved:
+`cargo-rattle test` runs them. `cargo-rattle prove` does not run them, and says how many it did not run. It checks them like any other function. A function without `#[total]` may panic, so a test that is bound to fail can still be proved. This one is in a package of its own, made with `cargo-rattle new testfail`:
 
 ```rattle file=testfail/main.rt title="src/main.rt"
 ```

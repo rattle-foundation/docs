@@ -1,6 +1,7 @@
 # The pages of these docs, in the order in which a reader meets them. A page with `file` is that Markdown file of the
 # repository at `tag`, fetched when the site is built. A page with `local` is a file of this repository.
-# `url` is the address under /docs/, `name` the entry in the menu, `about` one line for agents and search engines.
+# `url` is the address under /docs/, `name` the entry in the menu, `about` one line for agents and search engines,
+# `note` a line put above a page of the repository, for what has changed since the tag.
 # A group with `folded = true` is closed in the menu until one of its pages is open; `about` says what it holds.
 # A local page is MDX. Its programs and outputs are not written in it: they come from examples/ (see examples/README.md).
 # A new release needs one changed line: `tag`. The build stops if a listed file or a linked page is missing.
@@ -88,7 +89,7 @@ about = "Packages, libraries and a web app."
 pages = [
   { url = "packages", file = "stack/cargo-rattle/GUIDE.md", name = "Packages with cargo rattle", about = "From an empty folder to a package that you can pack, use and publish." },
   { url = "libraries", file = "stack/README.md", name = "The libraries", about = "The libraries for building apps in Rattle, and how far each is proved." },
-  { url = "web-app", file = "stack/GUIDE.md", name = "Build a web app", about = "A page, a JSON API, a form, a login and PostgreSQL, step by step." },
+  { url = "web-app", file = "stack/GUIDE.md", name = "Build a web app", about = "A page, a JSON API, a form, a login and PostgreSQL, step by step.", note = "`main` does not hold the code of 0.1.0 yet. After `cd rattle`, run `git checkout v0.1.0`." },
   { url = "from-rust", file = "rattle/docs/RUST.md", name = "Call Rattle from Rust", about = "Keep a Cargo project and call one proved function from it." },
   { url = "debugging", file = "rattle/docs/DEBUGGING.md", name = "Debugging", about = "What a debugger shows of a Rattle program." },
   { url = "package-layout", file = "rattle/docs/package-layout.md", name = "Layout of the downloads", about = "What is in a release, for tools that install it." },

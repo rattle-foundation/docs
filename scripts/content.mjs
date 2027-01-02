@@ -161,6 +161,7 @@ const indexed = [];
 for (const page of pages.filter((p) => p.tree)) {
   let { site, markdown } = render(page);
   if (page.mdx) [site, markdown] = [await prepare(site, page.path), plain(markdown)];
+  if (page.note) [site, markdown] = [`> ${page.note}\n\n${site}`, `> ${page.note}\n\n${markdown}`];
   const meta = {
     title: page.title,
     nav: page.name,

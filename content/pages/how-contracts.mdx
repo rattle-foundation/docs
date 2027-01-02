@@ -1,5 +1,7 @@
 # Say it in a contract
 
+The outputs name the package that each program was run in. To get the same, make it first, as with `cargo-rattle new panics`, and put the program in its `src/main.rt`.
+
 ## Promise that it never panics
 
 `#[total]` promises that the function never panics and always returns. `#[never_panics]` promises the first half. Without a mark, `panic!`, `unwrap` and `assert!` may fail, and the proof still passes. Overflow and a bad index are refused.

@@ -1,5 +1,7 @@
 # Work with a project
 
+The outputs name the package that each program was run in. To get the same, make it first, as with `cargo-rattle new bump`, and put the program in its `src/main.rt`.
+
 ## Print something
 
 A function without a mark may not do input or output. Mark it `#[unconfined]`. Its contract then can't say anything about what it prints, so keep the logic in other functions and give those the contracts.
