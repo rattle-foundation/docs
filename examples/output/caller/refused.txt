@@ -1,17 +1,23 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving caller v0.1.0 (.)
 error: `main` has goals that its tactic doesn't prove
   --> src/main.rt:10:1
    |
 10 | fn main() {
    | ^
+    values at this goal: in `main` (src/main.rt:11), the goal `println!double-requires` does not follow. then usize::BITS = 32 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
       this-call : ThisCall
       lock_limit : main-lock_limit ≤ this-call.lock_limit
       target : Target
       target-width : address_space target ≡ 2 ^ usize_bits
       enter_main : { result : ⊤; }
     goal println!double-requires, line 11 : ⟦x < 128⟧ where x = 200
+      -- all that is known holds, and the goal fails, at usize::BITS = 32
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- Take `known.this-call.lock_limit` = `4294967296`, `known.target.pointer_size` = `RattleLanguage.Target.bits32`, `this_target.target.pointer_size` = `RattleLanguage.Target.bits32`, `RattleLanguage.Target.word_bytes known.target` = `4`, `Prim.Native.Nat.◌^◌ 256 (RattleLanguage.Target.word_bytes known.target)`
+      -- = `4294967296`, `RattleSpecs.ThisTarget.usize_bits` = `32`, `Prim.Native.Nat.◌^◌ 2 RattleSpecs.ThisTarget.usize_bits` = `4294967296`: the hypotheses hold, and the goal fails, since `Rattle.caller.crate.contracts.double-requires-as-written {𝓁} record {} known.this-call 200`
+      -- does not hold
     if a goal is false, fix the code, its contract or an invariant
     otherwise answer each goal in proofs/, like this:
       from RattleGenerated.Prelude use ThisTarget

@@ -1,8 +1,9 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving hello v0.1.0 (.)
      Proving the program `hello` as a whole
-      Proved `hello` (5 steps, 6.4s)
+      Proved `hello` (5 steps, 4.2s) for x86_64-linux
         Made the proved program target/prove/bin/hello
 note: this proof is for no features (another feature set is another program).
-note: this rests on this compiler's own checker, which is not itself verified, and on the logic and the standard library's proofs, which are taken from the proof kit, which was checked when it was made. It says that the code meets its contracts (specs/), and nothing about whether they say enough: read them.
+note: this rests on this compiler's own checker, which is not itself verified, and on the logic and the standard library's proofs, which are taken from the proof kit, which was checked when it was made. It says that the code meets its contracts (`requires`, `ensures`, and specs/ if there is one), and nothing about whether they say enough: read them.
+note: `prove` ran no tests, and this package has 1 `#[test]` function: a test that fails need not stop a proof. Run them with `cargo-rattle test`.

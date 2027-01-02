@@ -1,5 +1,5 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving tests v0.1.0 (.)
 error: `distance` has goals that its tactic doesn't prove
  --> src/main.rt:3:1
@@ -12,9 +12,11 @@ error: `distance` has goals that its tactic doesn't prove
       args : { a : ℕ; b : ℕ; }
       ranges : { a : args.a < (2 ^ 32); b : args.b < (2 ^ 32); }
     goal overflow_sub-result, line 6 : args.b ≤ args.a
+      -- all that is known holds, and the goal fails, at b = 1, a = 0
       -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
       -- Take `known.args.b` = `1`, `known.args.a` = `0`: the hypotheses hold, and the goal fails, since `Prim.Native.Nat.◌≤◌ known.args.b known.args.a` does not hold
     goal returns, line 6 : ⟦a ≤ b → result ≡ b - a⟧ where a = args.a, b = args.b, result = args.a - args.b
+      -- all that is known holds, and the goal fails, at b = 1, a = 0
       -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
       -- Take `Prim.Native.Nat.◌-◌ known.args.b known.args.a` = `1`, `Prim.Native.Nat.◌-◌ known.args.a known.args.b` = `0`, `known.args.b` = `1`, `known.args.a` = `0`: the hypotheses hold, and the goal fails, since `std.Path.◌≡◌ (Prim.Native.Nat.◌-◌ known.args.a known.args.b) (Prim.Native.Nat.◌-◌ known.args.b known.args.a)`
       -- does not hold

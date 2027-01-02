@@ -1,5 +1,5 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving mid v0.1.0 (.)
 error: `midpoint` has goals that its tactic doesn't prove
  --> src/main.rt:3:1
@@ -12,6 +12,7 @@ error: `midpoint` has goals that its tactic doesn't prove
       requires : ⟦a ≤ b⟧ where a = args.a, b = args.b
       ranges : { a : args.a < (2 ^ 32); b : args.b < (2 ^ 32); }
     goal overflow_add-result, line 8 : (args.a + args.b) < (2 ^ 32)
+      -- all that is known holds, and the goal fails, at a = 2147483648, b = 2147483648
       -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
       -- Take `known.args.a` = `2147483648`, `known.args.b` = `2147483648`: the hypotheses hold, and the goal fails, since `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.a known.args.b) (Prim.Native.Nat.◌^◌ 2 32)`
       -- does not hold

@@ -1,11 +1,11 @@
 $ cargo-rattle run
    Compiling mid v0.1.0 (/home/you/mid)
-    Finished `dev` profile target(s) in 0.18s
+    Finished `dev` profile target(s) in 0.15s
 note: nothing was proved, so the program comes with no guarantee.
-note: of 2 functions: 0 proved by `cargo rattle prove`, 1 with a contract that no proof covers, 1 with no contract, 0 foreign
-note: assumed and not proved: no foreign function, and the compiler, the proof checker and the standard library's contracts (rattle/docs/THREAT_MODEL.md)
-note: `cargo rattle status` lists every function; `--json` gives the same for tools
-note: this is plain Rattle: a build with no proof checks each index, sum, division and shift as the program runs, as Rust's debug build does. To show that none of them can fail, run `cargo rattle prove`; to leave the checks out of a build, add `--unchecked`. Code of the standard library is never checked here.
+note: of 2 functions: 0 proved by `cargo-rattle prove`, 1 with a contract that no proof covers, 1 with no contract, 0 foreign
+note: assumed and not proved: no foreign function found in the source, and the compiler, the proof checker and the standard library's contracts (https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/THREAT_MODEL.md)
+note: `cargo-rattle status` lists every function; `--json` gives the same for tools
+note: this is plain Rattle: a build with no proof checks each index, sum, division and shift as the program runs, as Rust's debug build does. To show that none of them can fail, run `cargo-rattle prove`; to leave the checks out of a build, add `--unchecked`. No check is added to the standard library's own code.
      Running `target/debug/mid`
 15
 50
@@ -13,4 +13,4 @@ note: this is plain Rattle: a build with no proof checks each index, sum, divisi
 panicked at src/main.rt:8:6:
 attempt to add with overflow
 error: process didn't exit successfully: `target/debug/mid` (signal: 4, SIGILL)
-note: a Rattle program stops with an illegal instruction when it panics: the line above that starts with `panicked` says why
+note: a Rattle program stops with an illegal instruction when it panics: the lines above, from `panicked` on, say why, and mostly where. If there are none, it ended without a word, as `std::process::abort` does

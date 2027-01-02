@@ -1,19 +1,18 @@
 $ cargo-rattle doctor
-  Python             ok       3.12.3
-  Linux              ok       Ubuntu 24.04
+  Python             ok       3.14.4
+  Linux              ok       Ubuntu 26.04
   Architecture       ok       x86_64
-  Compiler           ok       /home/you/.rattle/versions/v0.1.0-preview.3/rattle
+  Compiler           ok       /home/you/.rattle/versions/v0.1.0/rattle
   Compiler runs      ok       exit 0
-  Standard library   ok       7 crates in /home/you/.rattle/versions/v0.1.0-preview.3/std
-  Proof kit          ok       10881 files, each read and hashed as listed, in /home/you/.rattle/versions/v0.1.0-preview.3/prove
-  Memory             ok       7.9GiB free of 8.0GiB
+  Standard library   ok       7 crates in /home/you/.rattle/versions/v0.1.0/std
+  Proof kit          ok       10904 files, each read and hashed as listed, in /home/you/.rattle/versions/v0.1.0/prove
+  Memory             ok       15.8GiB free of 16.0GiB
   AVX2               ok       supported
-  C compiler         warning  not found (a program that calls C code needs one)
-                              fix: install gcc or clang
-  AnTT               ok       antt 0.1.0-preview.3+5e4eded2ac55 (build src-6e90a6c64179c16432b5e6134b29d51297b3a4ffc4e78af885a1c69c55efe35a.bid-0776636b603e5d1d4bf92d4bbf50c7f7ea28d254)
-  Toolchain          -        none active (use `cargo rattle toolchain`)
+  C compiler         ok       cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+  AnTT               ok       antt 0.1.0+113ebbb75951 (build src-9ee909c47cb0fcf26e64a91dd6b468632c173e24ed7f74c4dee11a0b17187b55.bid-855dd31827a2af2233ba8f7880a3ad86f0b80b08)
+  Toolchain          -        none chosen, so the compiler above is used (`cargo-rattle toolchain list` shows those that are installed)
   Home directory     ok       /home/you/.rattle
   Trial build        ok       a new package built and ran
-  Trial proof        ok       a new package was proved in 9 s
+  Trial proof        ok       a new package was proved in 6 s
 
-  1 warning, no errors.
+  All checks passed.

@@ -1,11 +1,13 @@
 $ cargo-rattle prove
-    Checking the proof kit of /home/you/.rattle/versions/v0.1.0-preview.3
+    Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving spikes v0.1.0 (.)
 error: `count_above` has goals that its tactic doesn't prove
  --> src/main.rt:2:1
   |
 2 | fn count_above(readings: &[u32], limit: u32) -> usize
   | ^
+    values at this goal: in `count_above` (src/main.rt:8), "`+` stays in range" does not follow. limit = 0, now.count = 4294967295, now.x-iterator = [1], then in-Some.field-0.now = 1, next.result = Some({ now: 1 }), usize::BITS = 32 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
+    values at this goal: in `count_above` (src/main.rt:11), the `ensures` does not follow. readings.now = [], limit = 0, now.count = 1, now.x-iterator = [], then next.result = None, usize::BITS = 32, borrow-next.new = [] fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
     given loop-x : count_above-loop-x → Type κ
       -- count_above-loop-x is { this-call : ThisCall; args : { readings : slice-RefSlice-Value ℕ; limit : ℕ; }; readings : slice-RefSlice-Value ℕ; limit : ℕ; count : ℕ; count-initial : ℕ; x-iterator : slice-iter-Iter-Value ℕ; x-iterator-initial : slice-iter-Iter-Value ℕ; target : Target; }
       -- each loop's invariant is ⊤ until Invariants.antt gives these
@@ -24,6 +26,13 @@ error: `count_above` has goals that its tactic doesn't prove
       if-x-limit : { is : args.limit < in-Some.field-0.now; }
     goal overflow_add-count, line 8 : (loop-x.count + 1) < (address_space target)
       -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]
+      -- all that is known holds, and the goal fails, at limit = 0, now.count = 4294967295, now.x-iterator = [1], in-Some.field-0.now = 1, next.result = Some({ now: 1 }), usize::BITS = 32
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- Take `Prim.Native.Nat.◌^◌ 256 (RattleLanguage.Target.word_bytes known.target)` = `4294967296`, `RattleLanguage.Target.word_bytes known.target` = `4`, `known.loop-x.count` = `4294967295`
+      -- `known.target.pointer_size` = `RattleLanguage.Target.bits32`, `known.in-Some.field-0.now` = `1`, `known.next.result` = `std.Option.some record {now = 1}`, `this_target.target.pointer_size` = `RattleLanguage.Target.bits32`, `known.loop-x.x-iterator` = `std.List.◌∷◌ 1 std.List.[]`, `known.args.limit` = `0`, `RattleSpecs.ThisTarget.usize_bits` = `32`,
+      -- `Prim.Native.Nat.◌^◌ 2 RattleSpecs.ThisTarget.usize_bits` = `4294967296`, `(Rattle.core.contracts.slice-iter-impl-Iterator-for-Iter-a-T-members {𝓁} Prim.Native.Nat.ℕ).remaining.at_most known.loop-x.x-iterator`
+      -- = `1`, and 2 more terms: the hypotheses hold, and the goal fails, since `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.loop-x.count 1) (RattleLanguage.Target.address_space known.target)`
+      -- does not hold
       -- no longer known: if-x-limit
       if-x-limit : { count : ℕ; branch :
       | inl way
@@ -39,6 +48,12 @@ error: `count_above` has goals that its tactic doesn't prove
       in-None : { is : next.result ≡ option-Option-make-None (RefValue ℕ); }
       drop-x-iterator : ⟦dropped self⟧ where self = borrow-next.new
     goal returns, line 11 : ⟦result ≡ specs.above limit readings.now⟧ where readings = args.readings, limit = args.limit, result = loop-x.count
+      -- all that is known holds, and the goal fails, at readings.now = [], limit = 0, now.count = 1, now.x-iterator = [], next.result = None, borrow-next.new = [], usize::BITS = 32
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- Take `Rattle.spikes.specs.above known.args.limit known.args.readings.now` = `0`, `known.loop-x.count` = `1`, `known.args.readings.now` = `std.List.[]`, `known.args.limit` = `0`, `known.next.result`
+      -- = `std.Option.none`, `known.target.pointer_size` = `RattleLanguage.Target.bits32`, `this_target.target.pointer_size` = `RattleLanguage.Target.bits32`, `known.loop-x.x-iterator` = `std.List.[]`, `known.borrow-next.new` = `std.List.[]`, `RattleLanguage.Target.word_bytes known.target` = `4`, `Prim.Native.Nat.◌^◌ 256 (RattleLanguage.Target.word_bytes known.target)`
+      -- = `4294967296`, `RattleSpecs.ThisTarget.usize_bits` = `32`, and 3 more terms: the hypotheses hold, and the goal fails, since `Rattle.spikes.crate.contracts.count_above-ensures-as-written {𝓁} record {} known.this-call known.args.readings known.args.limit known.loop-x.count`
+      -- does not hold
     give those in proofs/Invariants.antt, like this:
       from RattleGenerated.Prelude use ThisTarget
       mod invariants ⦃this_target : ThisTarget⦄ where
