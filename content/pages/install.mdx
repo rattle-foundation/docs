@@ -10,7 +10,7 @@ curl -fsSL https://rattlefoundation.org/install.sh | sh
 . ~/.rattle/env
 ```
 
-You need x86-64 with AVX2, `curl`, Python 3.11 or newer and about 4 GB of free disk. The download is about 320 MB. Ubuntu 24.04 has the right Python.
+You need x86-64 with AVX2, `curl`, Python 3.11 or newer and about 4 GB of free disk. The download is about 319 MB. Ubuntu 24.04 has the right Python.
 
 The second line lets this terminal find Rattle. New terminals do by themselves.
 
@@ -27,12 +27,12 @@ irm https://rattlefoundation.org/install.ps1 | iex
 
 You need Python 3.11 or newer. Then open a new terminal.
 
-Windows support is a preview. It compiles and runs Rattle programs, but it can't prove them yet. To follow these docs to the proofs, use Linux. More on [Rattle on Windows](/docs/windows).
+Windows support is a preview. It compiles and runs Rattle programs, and the download is about 70 MB. To prove them, add the proof kit, a separate download of 0.6 GB: see [prove on Windows](/docs/windows#cargo-rattle-prove-on-windows). The proof is about the program built for x86-64 Linux, not the `.exe`.
 
 </System>
 <System id="macos" name="macOS">
 
-A preview of the compiler runs on Apple silicon with macOS 15 or newer. Programs build and run, and no proof covers them. The [website's install page](https://rattlefoundation.org/install/#mac) says how to get it.
+A preview of the compiler runs on Apple silicon with macOS 15 or newer. It builds, runs and tests programs, and nothing is proved there: `cargo rattle prove` refuses on a Mac. The [website's install page](https://rattlefoundation.org/install/#mac) says how to get it and what doesn't work yet.
 
 To write and prove Rattle code on a Mac, use a Linux machine or a Linux virtual machine with an x86-64 processor.
 

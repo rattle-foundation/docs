@@ -1,6 +1,8 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving tests v0.1.0 (.)
+summary: src/main.rt:6: `distance`: the proof did not show that a `-` stays in range.
+help: a `requires` such as `b ≤ a` may be missing. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `distance` has goals that its tactic doesn't prove
  --> src/main.rt:3:1
   |
@@ -31,5 +33,10 @@ error: `distance` has goals that its tactic doesn't prove
 
 found 1 error
 help: a goal that starts `overflow_` or `in_bounds-` asks you to show that this sum, product or index stays in range: bound the arguments in a `requires`, or put `#![dialect(Rust)]` at the top of src/main.rt, where no proof of them is asked (they panic at run time, as they do in every build that is not `--unchecked`)
+open: 2 goals not proved (each is above, with the facts that it may use):
+  src/main.rt:6  distance-overflow_sub-result : args.b ≤ args.a
+      fails at b = 1, a = 0
+  src/main.rt:6  distance-returns : ⟦a ≤ b → result ≡ b - a⟧ where a = args.a, b = args.b, result = args.a - args.b
+      fails at b = 1, a = 0
 error: the proof of `tests` with its tests failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

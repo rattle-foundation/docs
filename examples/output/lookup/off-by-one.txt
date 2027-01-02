@@ -1,6 +1,8 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving lookup v0.1.0 (.)
+summary: src/main.rt:9: `reading`: the proof did not show that an index is in bounds.
+help: a `requires` may need to say that the index is below `length xs.now`. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `reading` has goals that its tactic doesn't prove
  --> src/main.rt:5:1
   |
@@ -32,5 +34,9 @@ error: `reading` has goals that its tactic doesn't prove
 
 found 1 error
 help: a goal that starts `overflow_` or `in_bounds-` asks you to show that this sum, product or index stays in range: bound the arguments in a `requires`, or put `#![dialect(Rust)]` at the top of src/main.rt, where no proof of them is asked (they panic at run time, as they do in every build that is not `--unchecked`)
+open: 1 goal not proved (each is above, with the facts that it may use):
+  src/main.rt:9  reading-in_bounds-readings : args.index < (length args.readings.now)
+      fails at index = 0, readings.now = [], len.result = 0, usize::BITS = 32
+help: a `usize` may have 32 bits here (see `usize::BITS = 32` above). If this program is only for 64-bit Linux, `#![targets("x86_64-linux")]` at the top of the crate's root file says so, and then only 64 bits are asked
 error: the proof of `lookup` failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

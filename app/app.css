@@ -123,6 +123,8 @@ pre, code { font-variant-ligatures: none; }
 #nd-page.learn .prose > p:first-child { font-size: 1.25rem; line-height: 1.55; color: var(--fg); }
 #nd-page.learn .prose h2 { margin-top: 3rem; font-size: 1.5rem; }
 #nd-page .prose figure.shiki, #nd-page .prose .compare figure.shiki { border-radius: var(--radius-l); }
+/* A phone: the floating copy button gets its own strip, so that it covers none of a command. */
+@media (max-width: 40rem) { #nd-page figure.shiki > div.absolute + div { margin-inline-end: 2.25rem; } }
 
 /* The names of the reference's rules stand quietly above their paragraph and link to themselves. */
 #nd-page .prose p:has(> a.rule:only-child) { margin-block: 1.25rem -0.75rem; line-height: 1.2; }

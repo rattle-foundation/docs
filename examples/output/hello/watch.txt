@@ -1,10 +1,10 @@
 $ cargo-rattle watch
 
-cargo-rattle watch  hello v0.1.0    14:41:26    Ctrl+C stops
+cargo-rattle watch  hello v0.1.0    23:54:35    Ctrl+C stops
 check  ok  0.02 s  not a proof  (names, types and borrows are fine)
 proof  looking at the files...
 
-cargo-rattle watch  hello v0.1.0    14:41:27    Ctrl+C stops
+cargo-rattle watch  hello v0.1.0    23:54:36    Ctrl+C stops
 check  ok  0.02 s  not a proof  (names, types and borrows are fine)
 proof  PROVED  1 function
 

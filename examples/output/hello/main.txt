@@ -1,6 +1,6 @@
 $ cat src/main.rt
 // `requires` and `ensures` are the contract of `double`: `cargo rattle prove` proves it for every
-// input (Linux only). `cargo rattle build` proves nothing, and says so.
+// input, for x86-64 Linux. `cargo rattle build` proves nothing, and says so.
 #[total]
 fn double(x: u8) -> u8
     requires { x < 128 }

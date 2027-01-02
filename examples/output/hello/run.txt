@@ -1,6 +1,6 @@
 $ cargo-rattle run
    Compiling hello v0.1.0 (/home/you/hello)
-    Finished `dev` profile target(s) in 0.14s
+    Finished `dev` profile target(s) in 0.13s
 note: nothing was proved, so the program comes with no guarantee.
 note: of 2 functions: 0 proved by `cargo-rattle prove`, 1 with a contract that no proof covers, 1 with no contract, 0 foreign
 note: assumed and not proved: no foreign function found in the source, and the compiler, the proof checker and the standard library's contracts (https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/THREAT_MODEL.md)

@@ -1,12 +1,14 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving caller v0.1.0 (.)
+summary: src/main.rt:11: `main`: the proof did not show that the `requires` of `double` holds at a call.
+help: the caller's `requires`, or an `ensures` of an earlier call, may be too weak. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `main` has goals that its tactic doesn't prove
   --> src/main.rt:10:1
    |
 10 | fn main() {
    | ^
-    values at this goal: in `main` (src/main.rt:11), the goal `println!double-requires` does not follow. then usize::BITS = 32 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
+    values at this goal: in `main` (src/main.rt:11), the goal `println!double-requires` does not follow. usize::BITS = 32 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
       this-call : ThisCall
       lock_limit : main-lock_limit ≤ this-call.lock_limit
       target : Target
@@ -28,5 +30,9 @@ error: `main` has goals that its tactic doesn't prove
       main-println!double-requires known = grind_qf
 
 found 1 error
+open: 1 goal not proved (each is above, with the facts that it may use):
+  src/main.rt:11  main-println!double-requires : ⟦x < 128⟧ where x = 200
+      fails at usize::BITS = 32
+help: a `usize` may have 32 bits here (see `usize::BITS = 32` above). If this program is only for 64-bit Linux, `#![targets("x86_64-linux")]` at the top of the crate's root file says so, and then only 64 bits are asked
 error: the proof of `caller` failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

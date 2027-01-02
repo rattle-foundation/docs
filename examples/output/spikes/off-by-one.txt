@@ -1,6 +1,8 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving spikes v0.1.0 (.)
+summary: src/main.rt:6: `count_above`: the proof did not show that the invariant of loop `x` still holds after a turn.
+help: the invariant may be too weak or wrong. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `count_above` has goals that its tactic doesn't prove
  --> src/main.rt:2:1
   |
@@ -50,5 +52,8 @@ error: `count_above` has goals that its tactic doesn't prove
       count_above-loop-x-preserved known = grind_qf
 
 found 1 error
+open: 1 goal not proved (each is above, with the facts that it may use):
+  src/main.rt:6  count_above-loop-x-preserved : count_above.loop-x { this-call = this-call; args = args; readings = args.readings; limit = args.limit; count = if-x-limit.count; x-iterator = borro...
+      fails at readings.now = [0], limit = 0, now.x-iterator = [0], now.count = 0, if-x-limit.count = 1, borrow-next.new = [], next.result = Some({ now: 0 }), in-...
 error: the proof of `spikes` failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

@@ -2,8 +2,9 @@ $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving cart v0.1.0 (.)
      Proving the program `cart` as a whole
-      Proved `cart` (5 steps, 4.4s) for x86_64-linux
+      Proved `cart` (5 steps, 3.7s) for x86_64-linux
       Reused what antt kept of 2 steps of an earlier run (for a verdict that others rely on, run `cargo-rattle prove --no-cache`, which starts from nothing)
         Made the proved program target/prove/bin/cart
 note: this proof is for no features (another feature set is another program).
 note: this rests on this compiler's own checker, which is not itself verified, and on the logic and the standard library's proofs, which are taken from the proof kit, which was checked when it was made. It says that the code meets its contracts (`requires`, `ensures`, and specs/ if there is one), and nothing about whether they say enough: read them.
+note: 1 `#[unconfined]` function; `cargo-rattle status` lists it

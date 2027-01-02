@@ -1,13 +1,15 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving branches v0.1.0 (.)
+summary: src/main.rt:7: `larger`: the proof did not show that an `ensures` holds.
+help: the code or the `ensures` may be wrong, or a loop's invariant too weak. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `larger` has goals that its tactic doesn't prove
  --> src/main.rt:3:1
   |
 3 | fn larger(a: u32, b: u32) -> u32
   | ^
-    values at this goal: in `larger` (src/main.rt:7), the `ensures clause-left` does not follow. a = 1, b = 0, then result = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
-    values at this goal: in `larger` (src/main.rt:7), the `ensures clause-right` does not follow. a = 0, b = 1, then result = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
+    values at this goal: in `larger` (src/main.rt:7), the `ensures left` does not follow. a = 1, b = 0, then result = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
+    values at this goal: in `larger` (src/main.rt:7), the `ensures right` does not follow. a = 0, b = 1, then result = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
       this-call : ThisCall
       args : { a : ℕ; b : ℕ; }
       ranges : { a : args.a < (2 ^ 32); b : args.b < (2 ^ 32); }
@@ -38,5 +40,10 @@ error: `larger` has goals that its tactic doesn't prove
       larger-returns-clause-left known = grind_qf
 
 found 1 error
+open: 2 goals not proved (each is above, with the facts that it may use):
+  src/main.rt:7  larger-returns-clause-left : ⟦b ≤ a → result ≡ a⟧ where a = args.a, b = args.b, result = if-a-b.value
+      fails at a = 1, b = 0, result = 0
+  src/main.rt:7  larger-returns-clause-right : ⟦a ≤ b → result ≡ b⟧ where a = args.a, b = args.b, result = if-a-b.value
+      fails at b = 1, a = 0, result = 0
 error: the proof of `branches` failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

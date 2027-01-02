@@ -6,13 +6,14 @@
 # A new release needs one changed line: `tag`. The build stops if a listed file or a linked page is missing.
 
 repo = "https://github.com/rattle-foundation/rattle"
-tag = "v0.1.0-preview.4"
+tag = "v0.1.0"
 
 [[group]]
 name = "Start"
 pages = [
   { url = "what-is-rattle", local = "content/pages/what-is-rattle.mdx", name = "What is Rattle?", about = "A programming language that proves your code does what you say it does. One screen, one example." },
   { url = "install", local = "content/pages/install.mdx", name = "Install", about = "Get Rattle on Linux or Windows, and check that it works." },
+  { url = "windows", file = "rattle/docs/windows.md", name = "Rattle on Windows", about = "Get the compiler onto Windows, and what does not work there yet." },
   { url = "first-proof", local = "content/pages/first-proof.mdx", name = "Your first proof", about = "From a new package to a proved function, in about ten minutes." },
   { url = "when-a-proof-fails", local = "content/pages/when-a-proof-fails.mdx", name = "When a proof fails", about = "How to read the message, and the numbers that break your code." },
 ]
@@ -83,12 +84,11 @@ pages = [
 [[group]]
 name = "Tools and libraries"
 folded = true
-about = "Packages, libraries, a web app and Windows."
+about = "Packages, libraries and a web app."
 pages = [
   { url = "packages", file = "stack/cargo-rattle/GUIDE.md", name = "Packages with cargo rattle", about = "From an empty folder to a package that you can pack, use and publish." },
   { url = "libraries", file = "stack/README.md", name = "The libraries", about = "The libraries for building apps in Rattle, and how far each is proved." },
   { url = "web-app", file = "stack/GUIDE.md", name = "Build a web app", about = "A page, a JSON API, a form, a login and PostgreSQL, step by step." },
-  { url = "windows", file = "rattle/docs/windows.md", name = "Rattle on Windows", about = "Get the compiler onto Windows, and what does not work there yet." },
   { url = "from-rust", file = "rattle/docs/RUST.md", name = "Call Rattle from Rust", about = "Keep a Cargo project and call one proved function from it." },
   { url = "debugging", file = "rattle/docs/DEBUGGING.md", name = "Debugging", about = "What a debugger shows of a Rattle program." },
   { url = "package-layout", file = "rattle/docs/package-layout.md", name = "Layout of the downloads", about = "What is in a release, for tools that install it." },

@@ -1,13 +1,15 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving span v0.1.0 (.)
+summary: src/main.rt:22: `impl-Span-new`: the proof did not show that the invariant of a struct holds.
+help: the code may be wrong, or a `requires` may need to say more. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `impl-Span-new` has goals that its tactic doesn't prove
   --> src/main.rt:18:5
    |
 18 |     pub fn new(start: u32, end: u32) -> Option<Span>
    |     ^
     values at this goal: in `impl-Span-new` (src/main.rt:22), the goal `invariant_of-result` does not follow. start = 1, end = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
-    values at this goal: in `impl-Span-new` (src/main.rt:22), the `ensures clause-refused` does not follow. start = 1, end = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
+    values at this goal: in `impl-Span-new` (src/main.rt:22), the `ensures refused` does not follow. start = 1, end = 0 fit everything that is known here. Either the code is wrong there, or an invariant or a `requires` is missing.
       this-call : ThisCall
       args : { start : ℕ; end : ℕ; }
       ranges : { start : args.start < (2 ^ 32); end : args.end < (2 ^ 32); }
@@ -31,5 +33,10 @@ error: `impl-Span-new` has goals that its tactic doesn't prove
       impl-Span-new-invariant_of-result known = grind_qf
 
 found 1 error
+open: 2 goals not proved (each is above, with the facts that it may use):
+  src/main.rt:22  impl-Span-new-invariant_of-result : Span-invariant-Span-as-written args.start args.end
+      fails at start = 1, end = 0
+  src/main.rt:22  impl-Span-new-returns-clause-refused : ⟦end < start → result ≡ None⟧ where start = args.start, end = args.end, result = option-Option-make-Some Span-Value (Span-make-Span args.start args...
+      fails at start = 1, end = 0
 error: the proof of `span` failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

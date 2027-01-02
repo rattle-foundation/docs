@@ -5,14 +5,14 @@ $ cargo-rattle doctor
   Compiler           ok       /home/you/.rattle/versions/v0.1.0/rattle
   Compiler runs      ok       exit 0
   Standard library   ok       7 crates in /home/you/.rattle/versions/v0.1.0/std
-  Proof kit          ok       10904 files, each read and hashed as listed, in /home/you/.rattle/versions/v0.1.0/prove
-  Memory             ok       15.8GiB free of 16.0GiB
+  Proof kit          ok       10911 files, each read and hashed as listed, in /home/you/.rattle/versions/v0.1.0/prove
+  Memory             ok       7.8GiB free of 8.0GiB: enough to prove a new program, and one that serves with `server` (about 6 GiB)
   AVX2               ok       supported
   C compiler         ok       cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
-  AnTT               ok       antt 0.1.0+113ebbb75951 (build src-9ee909c47cb0fcf26e64a91dd6b468632c173e24ed7f74c4dee11a0b17187b55.bid-855dd31827a2af2233ba8f7880a3ad86f0b80b08)
+  AnTT               ok       antt 0.1.0+df87be9e853f (build src-f15c5ccf643540241cfbaab02c517a28069ce3c2b26fa1ad1b01721b61e601db.bid-24187f249f18ef470e5cf206a9ca4869dbee2e76)
   Toolchain          -        none chosen, so the compiler above is used (`cargo-rattle toolchain list` shows those that are installed)
   Home directory     ok       /home/you/.rattle
   Trial build        ok       a new package built and ran
-  Trial proof        ok       a new package was proved in 6 s
+  Trial proof        ok       a new package was proved in 5 s
 
   All checks passed.

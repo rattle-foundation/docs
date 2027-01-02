@@ -1,4 +1,4 @@
 $ cargo-rattle check
     Checking hello v0.1.0 (/home/you/hello)
-    Finished `check` target(s) in 0.16s
+    Finished `check` target(s) in 0.14s
 note: nothing was proved: this read the code and checked its types, not its contracts; `cargo-rattle prove` proves them.

@@ -1,6 +1,8 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving spikes v0.1.0 (.)
+summary: src/main.rt:8: `count_above`: the proof did not show that a `+` stays in range.
+help: a `requires` may need to bound the values. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `count_above` has goals that its tactic doesn't prove
  --> src/main.rt:2:1
   |
@@ -70,6 +72,11 @@ error: `count_above` has goals that its tactic doesn't prove
       count_above-overflow_add-count known = grind_qf
 
 found 1 error
-help: a goal that starts `overflow_` or `in_bounds-` asks you to show that this sum, product or index stays in range: bound the arguments in a `requires`, or put `#![dialect(Rust)]` at the top of src/main.rt, where no proof of them is asked (they panic at run time, as they do in every build that is not `--unchecked`)
+open: 2 goals not proved (each is above, with the facts that it may use):
+  src/main.rt:8  count_above-overflow_add-count : (loop-x.count + 1) < (address_space target)
+      fails at limit = 0, now.count = 4294967295, now.x-iterator = [1], in-Some.field-0.now = 1, next.result = Some({ now: 1 }), usize::BITS = 32
+  src/main.rt:11  count_above-returns : ⟦result ≡ specs.above limit readings.now⟧ where readings = args.readings, limit = args.limit, result = loop-x.count
+      fails at readings.now = [], limit = 0, now.count = 1, now.x-iterator = [], next.result = None, borrow-next.new = [], usize::BITS = 32
+help: `count_above` has a loop with no invariant (`x`), and after a loop little is known of what it changed. Give one in proofs/Invariants.antt, as shown above, or try `cargo-rattle prove --fill`, which guesses some and writes them only if all is then proved
 error: the proof of `spikes` failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again

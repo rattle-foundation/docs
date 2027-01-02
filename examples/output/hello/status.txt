@@ -8,6 +8,6 @@ hello (program, 1 file): proved
   no-contract  hello::main  src/main.rt:13  (unconfined)
 
 1 proved, 0 proved up to assumptions, 0 unproved, 1 with no contract, 0 foreign
-1 #[test] function is not counted
+1 function only for tests (`#[test]` or `#[cfg(test)]`) is not counted
 foreign functions are found here by reading the source, which can miss some; `cargo-rattle prove` asks the compiler
 every proof rests on the compiler, the proof checker and the standard library's contracts (https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/THREAT_MODEL.md)

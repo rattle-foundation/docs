@@ -1,6 +1,8 @@
 $ cargo-rattle prove
     Checking the proof kit of /home/you/.rattle/versions/v0.1.0
      Proving numbers v0.1.0 (.)
+summary: src/main.rt:6: `mean`: the proof did not show that a divisor is not 0.
+help: a `requires` such as `0 < b` may be missing. See https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/FIRST-PROOF.md#the-summary-line
 error: `mean` has goals that its tactic doesn't prove
  --> src/main.rt:3:1
   |
@@ -24,5 +26,8 @@ error: `mean` has goals that its tactic doesn't prove
       mean-nonzero_div-result known = grind_qf
 
 found 1 error
+open: 1 goal not proved (each is above, with the facts that it may use):
+  src/main.rt:6  mean-nonzero_div-result : 0 < args.count
+      fails at count = 0, total = 0
 error: the proof of `numbers` failed, so nothing is proved
 help: change the code, its contract or proofs/, then run `cargo-rattle prove` again
